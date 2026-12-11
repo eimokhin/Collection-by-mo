@@ -1,0 +1,3665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection by MO | Luxury Fashion</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root{
+    --green:#173f32;
+    --green2:#245a45;
+    --lightgreen:#eaf1eb;
+    --white:#ffffff;
+    --cream:#f8f8f4;
+    --text:#1b2921;
+    --muted:#7b847d;
+    --gold:#c7a86c;
+    --border:#e7e9e3;
+    --danger:#c94c4c;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    color:var(--text);
+}
+
+button,input,select,textarea{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+    transition:.25s ease;
+}
+
+img{
+    max-width:100%;
+}
+
+.hidden{
+    display:none!important;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+/* ==============================
+   LOADING
+================================*/
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:var(--green);
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    animation:loaderFade 1.2s forwards;
+    animation-delay:.8s;
+}
+
+.loader h1{
+    font-family:'Playfair Display',serif;
+    letter-spacing:5px;
+    font-size:30px;
+}
+
+@keyframes loaderFade{
+    to{
+        opacity:0;
+        visibility:hidden;
+    }
+}
+
+/* ==============================
+   NAVIGATION
+================================*/
+
+.topbar{
+    background:var(--green);
+    color:white;
+    text-align:center;
+    padding:9px;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.navbar{
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    padding:18px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+}
+
+.logo{
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    letter-spacing:2px;
+    color:var(--green);
+}
+
+.logo small{
+    display:block;
+    font-family:'DM Sans',sans-serif;
+    font-size:9px;
+    letter-spacing:5px;
+    text-align:center;
+    margin-top:3px;
+}
+
+.navlinks{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+.navlinks a{
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.navlinks a:hover{
+    color:var(--gold);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.icon-btn{
+    background:none;
+    border:none;
+    font-size:20px;
+    color:var(--green);
+}
+
+.cart-count{
+    background:var(--green);
+    color:white;
+    border-radius:50%;
+    padding:3px 7px;
+    font-size:10px;
+}
+
+.menu-btn{
+    display:none;
+}
+
+/* ==============================
+   HERO
+================================*/
+
+.hero{
+    min-height:560px;
+    background:
+    linear-gradient(90deg,rgba(15,35,27,.75),rgba(15,35,27,.05)),
+    linear-gradient(135deg,#446d54,#c9d6c6);
+    position:relative;
+    display:flex;
+    align-items:center;
+    padding:7%;
+    overflow:hidden;
+    color:white;
+}
+
+.hero-content{
+    max-width:600px;
+    animation:slideUp .9s ease;
+}
+
+.hero-label{
+    letter-spacing:5px;
+    font-size:11px;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(42px,6vw,78px);
+    line-height:1.12;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:420px;
+    line-height:1.8;
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+.btn{
+    background:var(--green);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    letter-spacing:1px;
+    font-size:11px;
+}
+
+.btn:hover{
+    background:var(--gold);
+    color:#18271e;
+    transform:translateY(-2px);
+}
+
+.btn-white{
+    background:white;
+    color:var(--green);
+}
+
+.btn-outline{
+    border:1px solid var(--green);
+    background:transparent;
+    color:var(--green);
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ==============================
+   SECTIONS
+================================*/
+
+.section{
+    padding:75px 5%;
+}
+
+.section-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-header small{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:10px;
+}
+
+.section-header h2{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    margin:12px 0;
+}
+
+.section-header p{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.categories{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.category-btn{
+    border:1px solid var(--border);
+    background:white;
+    padding:11px 22px;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+.category-btn.active,
+.category-btn:hover{
+    background:var(--green);
+    color:white;
+}
+
+/* ==============================
+   PRODUCTS
+================================*/
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+.product-card{
+    background:white;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 35px rgba(0,0,0,.06);
+}
+
+.product-image{
+    aspect-ratio:3/4;
+    background:#e9ece7;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .6s;
+}
+
+.product-card:hover img{
+    transform:scale(1.05);
+}
+
+.badge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:var(--green);
+    color:white;
+    font-size:9px;
+    padding:7px 10px;
+    letter-spacing:1px;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-name{
+    font-family:'Playfair Display',serif;
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.product-description{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:8px;
+}
+
+.product-buttons{
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+}
+
+.product-buttons button{
+    flex:1;
+    padding:11px 5px;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+.add-btn{
+    background:var(--green);
+    color:white;
+    border:none;
+}
+
+.view-btn{
+    background:white;
+    border:1px solid var(--border);
+}
+
+/* ==============================
+   PROMOTION
+================================*/
+
+.promo{
+    background:var(--green);
+    color:white;
+    padding:70px 20px;
+    text-align:center;
+}
+
+.promo h2{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.promo p{
+    color:#d5dfd7;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+/* ==============================
+   FOOTER
+================================*/
+
+.footer{
+    background:#102b21;
+    color:white;
+    padding:50px 5%;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:35px;
+}
+
+.footer h3{
+    font-family:'Playfair Display',serif;
+    margin-bottom:18px;
+}
+
+.footer p,.footer a{
+    color:#b7c5bc;
+    font-size:12px;
+    line-height:2;
+}
+
+.footer-bottom{
+    border-top:1px solid #355044;
+    padding-top:20px;
+    margin-top:35px;
+    text-align:center;
+    font-size:10px;
+    color:#a8b8ae;
+}
+
+/* ==============================
+   MODALS
+================================*/
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow:auto;
+    padding:30px;
+    animation:slideUp .3s;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.modal-header h2{
+    font-family:'Playfair Display',serif;
+}
+
+.close-btn{
+    background:none;
+    border:none;
+    font-size:24px;
+}
+
+.form-group{
+    margin-bottom:17px;
+}
+
+.form-group label{
+    display:block;
+    font-size:11px;
+    margin-bottom:7px;
+    letter-spacing:1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    border:1px solid var(--border);
+    padding:12px;
+    outline:none;
+    font-size:13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    border-color:var(--green);
+}
+
+.form-group textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+/* ==============================
+   CART
+================================*/
+
+.cart-item{
+    display:flex;
+    gap:15px;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.cart-item img{
+    width:85px;
+    height:110px;
+    object-fit:cover;
+}
+
+.cart-item-info{
+    flex:1;
+}
+
+.cart-item-info h4{
+    font-family:'Playfair Display',serif;
+    margin-bottom:8px;
+}
+
+.cart-item-info p{
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:5px;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.quantity button{
+    border:1px solid var(--border);
+    background:white;
+    padding:5px 10px;
+}
+
+.checkout-btn{
+    width:100%;
+}
+
+/* ==============================
+   ADMIN
+================================*/
+
+.admin-body{
+    background:#f2f5f1;
+    min-height:100vh;
+}
+
+.admin-login{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.login-card{
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:40px;
+    box-shadow:0 15px 50px rgba(0,0,0,.05);
+}
+
+.login-card .logo{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.admin-layout{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    min-height:100vh;
+}
+
+.admin-sidebar{
+    background:var(--green);
+    color:white;
+    padding:25px 15px;
+}
+
+.admin-sidebar .logo{
+    color:white;
+    margin:10px 15px 35px;
+}
+
+.admin-nav button{
+    display:block;
+    width:100%;
+    text-align:left;
+    border:none;
+    background:none;
+    color:#d4dfd8;
+    padding:14px;
+    font-size:12px;
+    border-radius:5px;
+}
+
+.admin-nav button:hover,
+.admin-nav button.active{
+    background:#2d604a;
+    color:white;
+}
+
+.admin-main{
+    padding:30px;
+}
+
+.admin-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.admin-top h1{
+    font-family:'Playfair Display',serif;
+}
+
+.stat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:white;
+    padding:25px;
+    border-radius:8px;
+}
+
+.stat-card small{
+    color:var(--muted);
+}
+
+.stat-card h2{
+    margin-top:10px;
+    color:var(--green);
+}
+
+.admin-panel{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:8px;
+}
+
+.admin-panel h2{
+    font-family:'Playfair Display',serif;
+    margin-bottom:20px;
+}
+
+.admin-table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th,td{
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+}
+
+th{
+    color:var(--muted);
+    font-weight:500;
+}
+
+.table-img{
+    width:45px;
+    height:55px;
+    object-fit:cover;
+}
+
+.small-btn{
+    padding:7px 10px;
+    font-size:10px;
+    border:none;
+    margin:2px;
+}
+
+.edit-btn{
+    background:#eaf1eb;
+    color:var(--green);
+}
+
+.delete-btn{
+    background:#faeaea;
+    color:var(--danger);
+}
+
+.status-select{
+    padding:7px;
+    border:1px solid var(--border);
+}
+
+.admin-section{
+    display:none;
+}
+
+.admin-section.active{
+    display:block;
+}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:var(--green);
+    color:white;
+    padding:15px 22px;
+    z-index:5000;
+    font-size:12px;
+    animation:slideUp .3s;
+}
+
+.empty{
+    text-align:center;
+    padding:50px 15px;
+    color:var(--muted);
+}
+
+/* ==============================
+   PRODUCT DETAILS
+================================*/
+
+.detail-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.detail-grid img{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+}
+
+.detail-description{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin:20px 0;
+}
+
+/* ==============================
+   RESPONSIVE
+================================*/
+
+@media(max-width:900px){
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .navlinks{
+        display:none;
+    }
+
+    .hero{
+        min-height:480px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .admin-layout{
+        grid-template-columns:1fr;
+    }
+
+    .admin-sidebar{
+        padding:15px;
+    }
+
+    .admin-nav{
+        display:flex;
+        overflow-x:auto;
+    }
+
+    .admin-nav button{
+        white-space:nowrap;
+        width:auto;
+    }
+
+    .admin-main{
+        padding:15px;
+    }
+}
+
+@media(max-width:550px){
+
+    .navbar{
+        padding:15px;
+    }
+
+    .logo{
+        font-size:19px;
+    }
+
+    .hero{
+        min-height:430px;
+        padding:25px;
+    }
+
+    .hero h1{
+        font-size:43px;
+    }
+
+    .section{
+        padding:50px 15px;
+    }
+
+    .section-header h2{
+        font-size:30px;
+    }
+
+    .products{
+        gap:10px;
+    }
+
+    .product-info{
+        padding:10px;
+    }
+
+    .product-name{
+        font-size:15px;
+    }
+
+    .product-buttons{
+        flex-direction:column;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .detail-grid{
+        grid-template-columns:1fr;
+    }
+
+    .grid-2{
+        grid-template-columns:1fr;
+    }
+
+    .stat-grid{
+        grid-template-columns:1fr;
+    }
+
+    .modal-box{
+        padding:20px;
+    }
+}
+
+/* Collection by MO commerce UX additions */
+.shop-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 24px}
+.shop-tools input,.shop-tools select{border:1px solid var(--border);background:#fff;padding:12px 14px;border-radius:3px;min-width:170px;font:inherit}
+.product-card{position:relative}
+.wish-btn{position:absolute;right:12px;top:12px;z-index:2;border:0;background:#fff;border-radius:50%;width:38px;height:38px;font-size:19px;box-shadow:0 2px 12px #0001;cursor:pointer}
+.wish-btn.active{color:#b95d77}
+.stock-note{font-size:11px;color:#9b6b52;margin:6px 0}
+.admin-stat-note{font-size:11px;color:#777;margin-top:5px}
+.order-status-pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f7f0e8;font-size:11px}
+.order-item-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.shop-tools input,.shop-tools select{width:100%;min-width:0}.shop-tools{display:grid;grid-template-columns:1fr}.products{gap:10px}}
+
+
+/* COLLECTION BY MO · refined 2026 interaction layer */
+:root{--pink:#ead2d0;--rose:#b77f83;--ink:#20231f;--surface:#fffdf9}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(234,210,208,.22),transparent 35%),var(--cream)}
+button,.btn,.add-btn,.view-btn,.category-btn,.icon-btn,.wish-btn{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background-color .22s ease,border-color .22s ease}
+.btn,.checkout-btn{border-radius:999px!important;letter-spacing:.09em;box-shadow:0 8px 22px rgba(23,63,50,.13)}
+.btn:hover,.checkout-btn:hover,.add-btn:hover,.view-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(23,63,50,.18)}
+button:active,.btn:active{transform:scale(.975)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(183,127,131,.48);outline-offset:3px}
+.product-card,.product,.category-card,.admin-panel{transition:transform .25s ease,box-shadow .25s ease}
+.product-card:hover,.product:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(32,35,31,.09)}
+.modal{backdrop-filter:blur(8px);animation:moFade .2s ease}
+.modal-box{animation:moRise .28s cubic-bezier(.2,.8,.2,1);border-radius:18px!important}
+@keyframes moFade{from{opacity:0}to{opacity:1}}@keyframes moRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.kpay-panel{margin:14px 0;padding:18px;border:1px solid #ead8d5;border-radius:16px;background:linear-gradient(145deg,#fffdfb,#f8efed);text-align:center}
+.kpay-qr{width:min(240px,75vw);max-height:280px;object-fit:contain;background:#fff;padding:10px;border-radius:12px;box-shadow:0 8px 24px #30201a12;margin:12px auto;display:block}
+.kpay-step{font-size:12px;line-height:1.75;color:#59615b}
+.kpay-action{display:inline-flex;align-items:center;justify-content:center;margin:8px 5px;padding:11px 18px;border-radius:999px;background:#173f32;color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em}
+
+
+/* Device-first storefront chooser and adaptive shopping shells */
+.device-chooser{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 12% 12%,#ead2d066,transparent 34%),linear-gradient(135deg,#f8f8f4,#f1e8e2);}
+.device-chooser.hidden{display:none!important}
+.device-chooser-card{width:min(980px,100%);padding:clamp(24px,5vw,58px);background:#fffdf9;border:1px solid #eaded6;border-radius:28px;box-shadow:0 28px 90px #1b29211c;text-align:center}
+.device-eyebrow{font-size:10px;letter-spacing:.24em;color:#a77d68;font-weight:700}
+.device-chooser-card h1{font:clamp(34px,5vw,56px)/1.08 'Playfair Display',serif;color:#173f32;margin:17px 0 12px}
+.device-chooser-card>p{color:#788078;font-size:14px;line-height:1.7;margin:0 auto 30px;max-width:520px}
+.device-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.device-option{min-height:190px;padding:22px 14px;border:1px solid #e7e4dc;border-radius:20px;background:#fff;text-align:center;color:#173f32;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:10px}
+.device-option:hover,.device-option:focus-visible{border-color:#b77f83;box-shadow:0 14px 34px #173f3215;transform:translateY(-4px)}
+.device-option strong{font:22px 'Playfair Display',serif}
+.device-option small{font-size:11px;line-height:1.5;color:#81877f}
+.device-art{height:68px;display:flex;align-items:center;justify-content:center;color:#b77f83;font-size:76px;line-height:.7;font-family:Arial,sans-serif}
+.phone-art{font-size:78px}.tablet-art{font-size:82px}.laptop-art{font-size:88px}
+.device-footnote{font-size:10px;color:#96968e;margin-top:24px;letter-spacing:.04em}
+.device-switch{border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-left:8px}
+body.device-phone #storefront{max-width:440px;margin:0 auto;min-height:100vh;box-shadow:0 0 50px #1b292111}
+body.device-phone .navbar{padding:13px 14px;gap:8px}
+body.device-phone .logo{font-size:17px;letter-spacing:1px}
+body.device-phone .logo small{font-size:8px;letter-spacing:3px}
+body.device-phone .nav-actions{gap:8px}
+body.device-phone .hero{min-height:410px;padding:26px 22px}
+body.device-phone .hero h1{font-size:42px}
+body.device-phone .section{padding:46px 14px}
+body.device-phone .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+body.device-phone .product-buttons{flex-direction:column}
+body.device-tablet #storefront{max-width:1024px;margin:0 auto;box-shadow:0 0 50px #1b29210b}
+body.device-tablet .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body.device-tablet .hero{min-height:500px}
+body.device-laptop #storefront{max-width:1500px;margin:0 auto}
+body.device-laptop .products{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+body.device-laptop .hero{min-height:590px}
+body.device-laptop .section{padding-left:6%;padding-right:6%}
+body.device-phone .topbar,body.device-tablet .topbar,body.device-laptop .topbar{font-size:10px}
+@media(max-width:680px){.device-chooser-card{padding:25px 18px;border-radius:22px}.device-options{grid-template-columns:1fr;gap:10px}.device-option{min-height:104px;display:grid;grid-template-columns:58px 1fr;grid-template-rows:auto auto;text-align:left;justify-items:start;padding:14px 18px;column-gap:12px}.device-art{grid-row:1/3;height:55px;font-size:58px}.device-option strong{font-size:19px}.device-option small{font-size:10px}}
+
+
+/* Device view switcher: clear active state and easy return */
+.device-chooser{z-index:30000}.device-chooser-card{position:relative}
+.device-current-pill{display:inline-flex;align-items:center;gap:7px;margin:14px auto 22px;padding:8px 13px;border-radius:999px;background:#edf3ed;color:#245a45;font-size:11px;font-weight:700;letter-spacing:.06em}
+.device-current-pill .dot{width:7px;height:7px;border-radius:50%;background:#4c946b}
+.device-option{position:relative;min-height:198px;cursor:pointer}
+.device-option[aria-pressed="true"]{border:2px solid #245a45;background:linear-gradient(160deg,#f5faf5,#fff);box-shadow:0 14px 34px #173f3218}
+.device-option[aria-pressed="true"]::after{content:"✓ SELECTED";position:absolute;top:12px;right:12px;padding:5px 8px;border-radius:999px;background:#245a45;color:#fff;font:700 9px 'DM Sans',sans-serif;letter-spacing:.08em}
+.device-option:focus-visible{outline:3px solid #b77f83;outline-offset:3px}
+.device-chooser-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.device-continue{border:0;border-radius:999px;background:#173f32;color:#fff;padding:13px 22px;font:700 11px 'DM Sans',sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 8px 20px #173f3222}
+.device-continue:hover{background:#245a45;transform:translateY(-2px)}
+.device-rechoose{border:1px solid #d9ded6;border-radius:999px;background:#fff;color:#536157;padding:13px 18px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.device-rechoose:hover{border-color:#b77f83;color:#173f32}
+.kpay-panel{max-width:560px;margin:18px auto;padding:clamp(17px,3vw,26px);border:1px solid #ead8d5;border-radius:20px;background:linear-gradient(145deg,#fffdfb,#f8efed);text-align:center;box-shadow:0 12px 32px #30201a0c}
+.kpay-qr{width:min(310px,78vw);max-height:390px;object-fit:contain;background:#fff;padding:9px;border:1px solid #eee;border-radius:14px;box-shadow:0 8px 24px #30201a12;margin:16px auto;display:block}
+.kpay-merchant{font-size:12px;font-weight:700;color:#173f32;margin-top:4px}
+.kpay-safety{max-width:420px;margin:12px auto 0;padding:11px 13px;border-radius:12px;background:#fff8e9;color:#775a2d;font-size:11px;line-height:1.65;text-align:left}
+@media(max-width:680px){.device-chooser-actions{display:grid;grid-template-columns:1fr}.device-continue,.device-rechoose{width:100%}.device-option{min-height:105px}}
+
+
+/* COLLECTION BY MO · CUSTOMER EXPERIENCE REFINEMENT */
+:root{--mo-forest:#173f32;--mo-forest-deep:#102b21;--mo-rose:#b77f83;--mo-blush:#f5e9e6;--mo-paper:#fffdf9;--mo-line:#e9e5dc;--mo-shadow:0 18px 48px rgba(25,45,34,.09)}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{color:#26342b;background:linear-gradient(180deg,#fbfaf6 0%,#f7f5ef 100%);-webkit-font-smoothing:antialiased}
+#storefront{overflow:clip;background:transparent}
+.topbar{min-height:36px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--mo-forest-deep);font-size:10px;letter-spacing:.12em}
+.navbar{min-height:76px;padding:14px clamp(16px,5vw,72px);gap:18px;background:rgba(255,253,249,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 5px 24px rgba(26,44,33,.045)}
+.logo{font-size:clamp(18px,2vw,25px);font-weight:600;letter-spacing:.09em;line-height:1.15}
+.logo small{font-size:8px;letter-spacing:.34em;color:#9b806f}
+.navlinks{gap:clamp(14px,2.5vw,34px)}
+.navlinks a{font-size:10px;font-weight:700;letter-spacing:.13em;position:relative;padding:9px 0}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--mo-rose);transition:right .25s ease}
+.navlinks a:hover:after{right:0}
+.nav-actions{gap:clamp(8px,1.5vw,18px)}
+.icon-btn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:50%;background:#f6f3ed;font-size:18px;position:relative}
+.icon-btn:hover{background:var(--mo-blush);color:var(--mo-forest);transform:translateY(-2px)}
+.cart-count{position:absolute;top:-3px;right:-3px;min-width:18px;min-height:18px;display:grid;place-items:center;padding:2px 5px;background:var(--mo-rose);font-size:9px}
+.hero{min-height:clamp(470px,57vw,690px);padding:clamp(34px,8vw,110px);background:radial-gradient(ellipse at 78% 28%,rgba(245,233,230,.48),transparent 28%),linear-gradient(110deg,rgba(12,37,27,.9),rgba(17,48,35,.66) 52%,rgba(31,65,48,.18)),linear-gradient(135deg,#6e8b73,#d5d6c7 72%,#eadbd5);isolation:isolate}
+.hero:after{content:"MO";position:absolute;z-index:-1;right:5%;bottom:-.22em;font:clamp(180px,32vw,470px)/1 'Playfair Display',serif;color:rgba(255,255,255,.12);letter-spacing:-.08em;pointer-events:none}
+.hero-content{max-width:650px}
+.hero-label{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:700;letter-spacing:.28em;color:#ead8c5}
+.hero-label:before{content:"";width:34px;height:1px;background:#d5b98c}
+.hero h1{font-size:clamp(48px,7.4vw,92px);letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.hero p{max-width:440px;font-size:14px;line-height:1.9;color:rgba(255,255,255,.84)}
+.btn{min-height:46px;padding:14px 25px;font-size:10px;font-weight:700;letter-spacing:.13em}
+.btn-white{background:var(--mo-paper);color:var(--mo-forest)}
+.btn-white:hover{background:#ead2d0;color:var(--mo-forest-deep)}
+.section{padding:clamp(54px,7vw,92px) clamp(16px,5vw,72px)}
+.section-header{margin-bottom:32px}
+.section-header small{font-weight:700;letter-spacing:.25em}
+.section-header h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.025em;color:#20382b}
+.section-header p{font-size:13px;line-height:1.7}
+.categories{gap:9px;margin-bottom:24px}
+.category-btn{border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.8);font-size:10px;font-weight:700;letter-spacing:.07em}
+.category-btn.active,.category-btn:hover{background:var(--mo-forest);box-shadow:0 7px 18px rgba(23,63,50,.14)}
+.shop-tools{max-width:1000px;margin:0 auto 28px;padding:14px;border:1px solid var(--mo-line);border-radius:18px;background:rgba(255,253,249,.84);box-shadow:0 8px 24px rgba(32,35,31,.035)}
+.shop-tools input,.shop-tools select{min-height:44px;border-radius:11px;border-color:#e7e2d8;font-size:12px;color:#344238}
+.shop-tools input:focus,.shop-tools select:focus{border-color:var(--mo-rose);box-shadow:0 0 0 3px rgba(183,127,131,.12);outline:0}
+.shop-tools .btn{min-height:42px;padding:11px 16px;font-size:9px}
+.products{gap:clamp(12px,2vw,24px)}
+.product-card{border:1px solid rgba(228,224,215,.78);border-radius:15px;background:var(--mo-paper);box-shadow:0 5px 20px rgba(30,45,35,.035)}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--mo-shadow)}
+.product-image{background:linear-gradient(145deg,#f1eee7,#e9e4dc)}
+.product-image img{transition:transform .7s cubic-bezier(.2,.75,.2,1)}
+.product-card:hover .product-image img{transform:scale(1.055)}
+.badge{border-radius:0 0 9px 0;background:var(--mo-forest);font-weight:700;letter-spacing:.12em}
+.product-info{padding:16px}
+.product-name{font-size:clamp(15px,1.5vw,19px);line-height:1.3;color:#293b30}
+.product-price{font-size:14px;letter-spacing:.02em}
+.product-description{font-size:11px;line-height:1.65;color:#7a8179}
+.product-buttons{gap:7px}
+.product-buttons button{min-height:40px;border-radius:999px;font-size:9px;font-weight:700;letter-spacing:.09em}
+.add-btn{box-shadow:0 5px 14px rgba(23,63,50,.12)}
+.view-btn{border-radius:999px;color:var(--mo-forest);border-color:#dedfd7}
+.wish-btn{border:1px solid #eee8e2;box-shadow:0 5px 16px rgba(30,45,35,.1)}
+.promo{position:relative;overflow:hidden;padding:clamp(54px,7vw,88px) 20px;background:radial-gradient(circle at 85% 10%,rgba(234,210,208,.2),transparent 25%),linear-gradient(125deg,#102b21,#24513d)}
+.promo:after{content:"COLLECTION";position:absolute;left:0;right:0;bottom:-.3em;text-align:center;font:clamp(54px,13vw,170px)/1 'Playfair Display',serif;letter-spacing:.06em;color:rgba(255,255,255,.045);pointer-events:none}
+.promo h2{position:relative;font-size:clamp(30px,4vw,48px)}
+.promo p,.promo button{position:relative;z-index:1}
+.footer{background:#0d261d;padding:clamp(42px,6vw,68px) clamp(18px,5vw,72px)}
+.footer-grid{max-width:1280px;margin:auto}
+.footer h3{font-size:21px}
+.footer-bottom{font-size:10px;letter-spacing:.04em}
+.modal{padding:clamp(10px,3vw,24px);background:rgba(10,22,16,.58)}
+.modal-box{border:1px solid rgba(255,255,255,.7);box-shadow:0 28px 90px rgba(9,24,15,.25);padding:clamp(18px,3vw,32px);max-height:min(92dvh,900px);overscroll-behavior:contain}
+.modal-header{gap:12px;position:sticky;top:-1px;padding:4px 0 14px;background:#fff;z-index:2;border-bottom:1px solid #f0eee8}
+.modal-header h2{font-size:clamp(21px,3vw,29px);color:var(--mo-forest)}
+.close-btn{width:40px;height:40px;border-radius:50%;background:#f5f2ec;display:grid;place-items:center;flex:0 0 auto}
+.close-btn:hover{background:var(--mo-blush);color:var(--mo-forest)}
+.form-group label{font-weight:700;color:#58645a;letter-spacing:.1em}
+.form-group input,.form-group select,.form-group textarea{min-height:45px;border:1px solid #e5e3da;border-radius:10px;background:#fffdfa;padding:12px 14px;color:#29372e}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--mo-rose);box-shadow:0 0 0 3px rgba(183,127,131,.12)}
+.quantity button{width:34px;height:34px;border-radius:50%;font-weight:700}
+.cart-item{gap:14px}
+.cart-item img{border-radius:10px;background:#f3f0e9}
+.cart-total{border-top:1px solid var(--mo-line);font-size:15px}
+.checkout-btn{min-height:48px}
+.kpay-panel{border-color:#ead8d5}
+.toast{border-radius:12px;box-shadow:0 12px 32px rgba(12,32,20,.2);max-width:min(92vw,440px);line-height:1.5}
+:focus-visible{outline-color:rgba(183,127,131,.7)}
+@media(max-width:900px){.navbar{min-height:68px}.hero{min-height:490px}.section{padding-left:22px;padding-right:22px}}
+@media(max-width:600px){.topbar{font-size:8px;letter-spacing:.08em}.navbar{padding:11px 13px}.nav-actions{gap:5px}.icon-btn{width:36px;height:36px}.hero{min-height:450px;padding:34px 22px}.hero h1{font-size:clamp(43px,12vw,58px)}.hero p{font-size:13px}.section{padding:48px 13px}.section-header h2{font-size:31px}.shop-tools{padding:11px;border-radius:14px}.products{gap:9px}.product-card{border-radius:11px}.product-info{padding:10px}.product-name{font-size:14px}.product-buttons button{min-height:38px}.product-description{font-size:10px}.promo h2{font-size:30px}.footer{padding:42px 20px}}
+@media(hover:none){.product-card:hover{transform:none;box-shadow:0 5px 20px rgba(30,45,35,.035)}.product-card:hover .product-image img{transform:none}}
+
+
+/* Premium KBZPay receipt upload experience */
+.mo-proof-upload{margin:18px auto 4px;padding:18px;border:1px solid #dce8dc;border-radius:20px;background:linear-gradient(145deg,#fbfdf9,#f1f7ef);box-shadow:0 12px 34px rgba(25,65,43,.07);max-width:520px;text-align:left}
+.mo-proof-heading{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+.mo-proof-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#e2efe1;color:#1b5638;font-size:21px;flex:0 0 auto}
+.mo-proof-title{font-weight:800;color:#173f32;font-size:15px;letter-spacing:.01em}
+.mo-proof-sub{font-size:11px;color:#718074;line-height:1.6;margin:0 0 13px}
+.mo-proof-drop{display:block;border:1.5px dashed #9db99d;border-radius:16px;padding:17px 12px;text-align:center;background:#fff;cursor:pointer;transition:.2s ease}
+.mo-proof-drop:hover{border-color:#276344;background:#f8fcf7;transform:translateY(-1px)}
+.mo-proof-drop strong{display:block;color:#24583b;font-size:12px;margin:5px 0}
+.mo-proof-drop small{display:block;color:#879188;font-size:10px}
+.mo-proof-preview{display:none;grid-template-columns:76px 1fr auto;align-items:center;gap:12px;margin-top:12px;padding:9px;background:#fff;border:1px solid #e2e9e0;border-radius:14px}
+.mo-proof-preview img{width:76px;height:76px;object-fit:cover;border-radius:10px;background:#f1f3ef}
+.mo-proof-file-name{font-size:11px;font-weight:700;color:#344d3b;overflow-wrap:anywhere}
+.mo-proof-file-meta{font-size:10px;color:#879188;margin-top:4px}
+.mo-proof-remove{border:0;border-radius:10px;padding:9px 11px;background:#fff0ee;color:#a43f35;font-size:10px;font-weight:800;cursor:pointer}
+.mo-proof-required{font-size:10px;color:#8b6951;margin-top:10px;line-height:1.5}
+.mo-proof-success{font-size:10px;color:#276344;font-weight:700;margin-top:8px;display:none}
+@media(max-width:480px){.mo-proof-upload{padding:14px;border-radius:16px}.mo-proof-preview{grid-template-columns:62px 1fr auto;gap:8px}.mo-proof-preview img{width:62px;height:62px}.mo-proof-remove{padding:8px}}
+
+
+/* Collection By MO · refined storefront experience */
+html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(78,128,88,.28);outline-offset:3px}
+.modal-box{border-radius:18px;box-shadow:0 24px 70px rgba(16,34,23,.20)}
+.kpay-panel,.mo-proof-upload{border-radius:16px}
+.kpay-step,.mo-proof-sub{line-height:1.65}
+.mo-payment-status{padding:14px 16px;border-radius:13px;margin:12px 0;line-height:1.55}
+.mo-payment-status p{margin:6px 0 0}
+.mo-payment-status--confirmed{background:#edf7ef;border:1px solid #b9dfc1;color:#176336}
+@media(max-width:600px){.modal-box{width:min(100% - 20px,560px);max-height:90vh;overflow:auto}.kpay-panel{padding:14px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* SAVED PIECES · editorial wishlist experience */
+.wishlist-modal{max-width:760px!important;padding:clamp(20px,4vw,36px)!important;background:#fffdf9!important}
+.wishlist-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:2px 0 22px;border-bottom:1px solid #ece7df}
+.wishlist-eyebrow{display:block;color:#a77d68;font-size:9px;font-weight:800;letter-spacing:.22em;margin-bottom:9px}
+.wishlist-heading h2{font:clamp(26px,4vw,36px)/1.1 'Playfair Display',serif;color:#173f32;margin:0 0 8px}
+.wishlist-heading p{font-size:12px;color:#81877f;line-height:1.6}
+.wishlist-list{display:grid;gap:0;max-height:min(58vh,560px);overflow:auto;overscroll-behavior:contain}
+.saved-piece{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid #eeeae3;min-width:0}
+.saved-piece-image{width:112px;height:142px;object-fit:cover;border-radius:11px;background:#f0eee8}
+.saved-piece-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.saved-piece-category{font-size:9px;font-weight:800;letter-spacing:.15em;color:#ad8580;margin-bottom:7px}
+.saved-piece-info h3{font:20px/1.25 'Playfair Display',serif;color:#26392e;overflow-wrap:anywhere}
+.saved-piece-stock{font-size:11px;color:#7d887e;margin-top:8px}
+.saved-piece-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.saved-piece-actions button{min-height:36px;padding:9px 14px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.09em}
+.saved-view-btn{border:1px solid #173f32;background:#173f32;color:#fff}
+.saved-view-btn:hover{background:#245a45;transform:translateY(-1px)}
+.saved-remove-btn{border:1px solid #e7d9d6;background:#fff;color:#9d6668}
+.saved-remove-btn:hover{background:#f8eeec;border-color:#d9b9b5}
+.wishlist-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px}
+.wishlist-footer span{font-size:9px;font-weight:800;letter-spacing:.15em;color:#899087}
+.wishlist-footer button{border:0;background:transparent;color:#245a45;font-size:10px;font-weight:800;letter-spacing:.08em;padding:8px 0}
+.wishlist-empty{padding:42px 14px 30px;text-align:center;max-width:430px;margin:auto}
+.wishlist-empty-icon{width:66px;height:66px;display:grid;place-items:center;margin:0 auto 18px;border-radius:50%;background:#f5e9e6;color:#b77f83;font:42px/1 'Playfair Display',serif}
+.wishlist-empty h3{font:clamp(24px,4vw,30px)/1.2 'Playfair Display',serif;color:#173f32;margin:8px 0 11px}
+.wishlist-empty p{font-size:12px;line-height:1.8;color:#7d867d;margin:0 auto 22px}
+.wishlist-browse-btn{border:0;border-radius:999px;background:#173f32;color:#fff;padding:14px 20px;font-size:9px;font-weight:800;letter-spacing:.1em;box-shadow:0 8px 20px #173f321c}
+.wishlist-browse-btn:hover{background:#245a45;transform:translateY(-2px)}
+@media(max-width:520px){.wishlist-modal{padding:18px!important}.saved-piece{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:14px 0}.saved-piece-image{width:88px;height:116px}.saved-piece-info h3{font-size:17px}.saved-piece-actions{gap:6px;margin-top:11px}.saved-piece-actions button{padding:8px 11px;font-size:8px}.wishlist-footer{align-items:flex-start;flex-direction:column;gap:7px}.wishlist-empty{padding:30px 5px 20px}}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<div id="deviceChooser" class="device-chooser" role="dialog" aria-modal="true" aria-labelledby="deviceTitle">
+  <div class="device-chooser-card">
+    <div class="device-eyebrow">COLLECTION BY MO · YOUR SHOPPING SPACE</div>
+    <h1 id="deviceTitle">How would you like to shop?</h1>
+    <p>Choose the layout that feels most comfortable. You can change it anytime.</p>
+    <div class="device-options">
+      <button class="device-option" type="button" onclick="chooseDevice('phone')"><span class="device-art phone-art">▯</span><strong>Phone</strong><small>Compact, thumb-friendly shopping</small></button>
+      <button class="device-option" type="button" onclick="chooseDevice('tablet')"><span class="device-art tablet-art">▭</span><strong>Tablet</strong><small>Roomy browsing and product details</small></button>
+      <button class="device-option" type="button" onclick="chooseDevice('laptop')"><span class="device-art laptop-art">▱</span><strong>Laptop</strong><small>Wide editorial storefront</small></button>
+    </div>
+    <div id="deviceCurrentPill" class="device-current-pill hidden"><span class="dot"></span><span id="deviceCurrentText">CURRENT VIEW</span></div>
+    <div class="device-footnote">Your choice changes the storefront layout, not your device settings. You can switch again whenever you like.</div>
+    <div class="device-chooser-actions">
+      <button id="deviceContinueBtn" class="device-continue hidden" type="button" onclick="continueWithDeviceView()">CONTINUE SHOPPING</button>
+      <button id="deviceCancelBtn" class="device-rechoose hidden" type="button" onclick="closeDeviceChooser()">KEEP MY CURRENT VIEW</button>
+    </div>
+  </div>
+</div>
+
+<div class="loader">
+    <h1>COLLECTION BY MO</h1>
+</div>
+
+<div id="storefront">
+
+<div class="topbar">
+    THE ART OF EVERYDAY STYLE · COLLECTION BY MO <span id="storeCloudStatus" style="margin-left:8px;opacity:.7">CONNECTING…</span><button class="device-switch" onclick="changeDeviceLayout()">CHANGE VIEW</button>
+</div>
+
+<nav class="navbar">
+
+    <a href="#" class="logo">
+        COLLECTION BY MO
+        <small>WOMEN'S FASHION</small>
+    </a>
+
+    <div class="navlinks">
+        <a href="#home">HOME</a>
+        <a href="#shop">SHOP</a>
+        <a href="#new">NEW ARRIVALS</a>
+        <a href="#about">ABOUT</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="icon-btn" onclick="openSearch()" aria-label="Search">⌕</button>
+        <button class="icon-btn" onclick="openTrackOrder()" aria-label="Track order">♧</button>
+        <button class="icon-btn" onclick="openCart()">
+            ♡ <span class="cart-count hidden" id="cartCount" aria-label="0 items in shopping bag">0</span>
+        </button>
+        <button class="icon-btn menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+
+</nav>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-label">THE NEW COLLECTION</div>
+
+        <h1>Dress like<br>you mean it.</h1>
+
+        <p>
+            Discover timeless elegance, beautiful details,
+            and pieces designed to make every day feel special.
+        </p>
+
+        <button class="btn btn-white" onclick="scrollShop()">
+            EXPLORE COLLECTION →
+        </button>
+
+    </div>
+
+</section>
+
+<section class="section" id="shop">
+
+    <div class="section-header">
+
+        <small>CURATED FOR YOU</small>
+
+        <h2>Our Collection</h2>
+
+        <p>Find your next favorite piece.</p>
+
+    </div>
+
+    <div class="categories" id="categories"></div>
+    <div class="shop-tools">
+      <input id="shopSearch" type="search" placeholder="Search pieces, colors, categories…" oninput="renderProducts()" aria-label="Search products">
+      <select id="shopSort" onchange="renderProducts()" aria-label="Sort products"><option value="featured">Featured first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="stock">Available first</option></select>
+      <button class="btn btn-outline" type="button" onclick="openWishlist()">♡ SAVED ITEMS (<span id="wishCount">0</span>)</button>
+    </div>
+    <div class="products" id="products"></div>
+
+</section>
+
+<section class="promo">
+
+    <h2>Elegance in every detail.</h2>
+
+    <p>
+        Discover your style. Make it yours.
+    </p>
+
+    <button class="btn btn-white" onclick="scrollShop()">
+        SHOP NOW
+    </button>
+
+</section>
+
+<section class="section" id="about">
+
+    <div class="section-header">
+
+        <small>OUR PHILOSOPHY</small>
+
+        <h2>Everyday, Elevated.</h2>
+
+        <p>
+            Collection by MO celebrates femininity,
+            confidence, and timeless beauty.
+        </p>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>COLLECTION BY MO</h3>
+
+            <p>
+                The art of everyday style.<br>
+                Dress like you mean it.
+            </p>
+        </div>
+
+        <div>
+            <h3>SHOP</h3>
+            <p><a href="#shop">All Collections</a></p>
+            <p><a href="#shop">New Arrivals</a></p>
+            <p><a href="javascript:void(0)" onclick="openShopHelp('size')">Size & Fit Guide</a></p>
+            <p><a href="javascript:void(0)" onclick="openShopHelp('delivery')">Delivery & Returns</a></p>
+        </div>
+
+        <div>
+            <h3>CONTACT</h3>
+
+            <p id="footerPhone">Contact us through our social media.</p>
+
+            <p id="footerMessenger">
+                <a href="#" id="messengerLink">Facebook Messenger</a>
+            </p>
+            <p><a href="javascript:void(0)" onclick="openShopHelp('contact')">Order Help / FAQ</a></p>
+            
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 COLLECTION BY MO. ALL RIGHTS RESERVED.
+    </div>
+
+</footer>
+
+</div>
+
+<!-- ADMIN AREA -->
+
+<div id="adminApp" class="hidden"></div>
+
+<!-- MODALS -->
+
+<div id="modalRoot"></div>
+
+<script>
+
+/* =====================================
+   DOMAIN DETECTION
+===================================== */
+
+const hostname = window.location.hostname;
+const params = new URLSearchParams(window.location.search);
+const isAdminDomain = hostname.startsWith("admin.") || hostname === "admin.localhost";
+const isAdminPage = window.location.pathname.toLowerCase().endsWith("/admin.html") || window.location.pathname.toLowerCase().endsWith("admin.html");
+const isAdminMode = false; // Customer-domain build: administration stays on the separate admin domain.
+
+if(isAdminMode){
+    document.getElementById("storefront").classList.add("hidden");
+    document.getElementById("adminApp").classList.remove("hidden");
+    document.body.classList.add("admin-body");
+    renderAdminLogin();
+}
+
+/* =====================================
+   STORAGE
+===================================== */
+
+const DB = {
+
+    get(key,defaultValue){
+
+        try{
+
+            const value = localStorage.getItem(key);
+
+            return value ? JSON.parse(value) : defaultValue;
+
+        }catch(e){
+
+            return defaultValue;
+
+        }
+
+    },
+
+    set(key,value){
+
+        localStorage.setItem(key,JSON.stringify(value));
+
+    }
+
+};
+
+let products = DB.get("mo_products",[]);
+let cart = DB.get("mo_cart",[]);
+let orders = DB.get("mo_orders",[]);
+// Wishlist IDs are always normalized to strings because Supabase row IDs may be UUIDs.
+let wishlist = (Array.isArray(DB.get("mo_wishlist",[])) ? DB.get("mo_wishlist",[]) : []).map(id=>String(id));
+function moWishlistHas(id){return wishlist.includes(String(id));}
+function moWishlistInlineArg(id){
+    // Safely embed a product ID in an inline HTML event attribute.
+    return "'"+String(id??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\r/g,"\\r").replace(/\n/g,"\\n").replace(/"/g,"&quot;")+"'";
+}
+function moPersistWishlist(){
+    try{DB.set("mo_wishlist",wishlist);return true;}
+    catch(error){console.error("Wishlist storage error:",error);toast("Your browser could not save this piece. Check your browser storage settings.");return false;}
+}
+
+let settings = DB.get("mo_settings",{
+
+    shopName:"Collection by MO",
+
+    phone:"",
+
+    messenger:"",
+
+    currency:"MMK",
+
+    announcement:"THE ART OF EVERYDAY STYLE",
+
+    payments:["KBZPay"],
+
+    paymentDetails:{},
+
+    paymentQR:{}
+
+});
+
+settings.payments=["KBZPay"];
+settings.paymentDetails=settings.paymentDetails||{};
+settings.paymentQR=settings.paymentQR||{};
+
+// Exact KBZPay merchant QR supplied by the shop owner.
+// Shared admin settings remain primary; this embedded image is the reliable fallback.
+const MO_KPAY_MERCHANT_QR_FALLBACK = "data:image/webp;base64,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";
+
+/* DEVICE LAYOUT SELECTION */
+let moSelectedDeviceView = localStorage.getItem('mo_device_layout') || '';
+function syncDeviceChooser(){
+  const names={phone:'PHONE VIEW',tablet:'TABLET VIEW',laptop:'LAPTOP VIEW'};
+  document.querySelectorAll('.device-option').forEach(btn=>{
+    const type=(btn.getAttribute('onclick')||'').match(/chooseDevice\\('([^']+)'\\)/)?.[1];
+    const active=!!type && type===moSelectedDeviceView;
+    btn.setAttribute('aria-pressed',active?'true':'false');
+  });
+  const pill=document.getElementById('deviceCurrentPill'), text=document.getElementById('deviceCurrentText');
+  const cont=document.getElementById('deviceContinueBtn'), cancel=document.getElementById('deviceCancelBtn');
+  if(pill){pill.classList.toggle('hidden',!moSelectedDeviceView);if(text)text.textContent='CURRENTLY USING '+(names[moSelectedDeviceView]||'');}
+  if(cont)cont.classList.toggle('hidden',!moSelectedDeviceView);
+  if(cancel)cancel.classList.toggle('hidden',!moSelectedDeviceView);
+}
+function chooseDevice(type){
+  if(!['phone','tablet','laptop'].includes(type))return;
+  moSelectedDeviceView=type;
+  document.body.classList.remove('device-phone','device-tablet','device-laptop');
+  document.body.classList.add('device-'+type);
+  try{localStorage.setItem('mo_device_layout',type);}catch(e){}
+  const label=document.getElementById('deviceChoiceLabel');if(label)label.textContent=type.toUpperCase();
+  syncDeviceChooser();
+  document.getElementById('deviceChooser')?.classList.add('hidden');
+}
+function changeDeviceLayout(){syncDeviceChooser();document.getElementById('deviceChooser')?.classList.remove('hidden');}
+function continueWithDeviceView(){if(moSelectedDeviceView)document.getElementById('deviceChooser')?.classList.add('hidden');}
+function closeDeviceChooser(){if(moSelectedDeviceView)document.getElementById('deviceChooser')?.classList.add('hidden');}
+(function restoreDeviceLayout(){const saved=localStorage.getItem('mo_device_layout');if(['phone','tablet','laptop'].includes(saved))chooseDevice(saved);else syncDeviceChooser();})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moSelectedDeviceView)closeDeviceChooser();});
+
+/* SHARED STORE DATA: products and KBZPay QR are read from the admin-managed Supabase project. */
+const MO_SUPABASE_URL='https://evqngcbgxjmeqpejdczd.supabase.co';
+const MO_SUPABASE_KEY='sb_publishable_6LrT38e3p4lDr_UsoVRLjw_CMnHeqDX';
+const moCloud=window.supabase.createClient(MO_SUPABASE_URL,MO_SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+let moStoreCloudReady=false;
+let moPaymentProofFile=null;
+let moPaymentProofPreviewUrl=null;
+function moResetPaymentProof(){
+  if(moPaymentProofPreviewUrl){URL.revokeObjectURL(moPaymentProofPreviewUrl);moPaymentProofPreviewUrl=null;}
+  moPaymentProofFile=null;
+  const input=document.getElementById('moPaymentProofInput');if(input)input.value='';
+  const preview=document.getElementById('moPaymentProofPreview');if(preview)preview.style.display='none';
+  const success=document.getElementById('moProofSuccess');if(success)success.style.display='none';
+}
+function moHandlePaymentProof(input){
+  const file=input?.files?.[0];if(!file)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast('Please choose a JPG, PNG, or WEBP image.');input.value='';return;}
+  if(file.size>8*1024*1024){toast('Your receipt image must be 8 MB or smaller.');input.value='';return;}
+  if(moPaymentProofPreviewUrl)URL.revokeObjectURL(moPaymentProofPreviewUrl);
+  moPaymentProofFile=file;moPaymentProofPreviewUrl=URL.createObjectURL(file);
+  const img=document.getElementById('moPaymentProofPreviewImage');if(img)img.src=moPaymentProofPreviewUrl;
+  const name=document.getElementById('moPaymentProofFileName');if(name)name.textContent=file.name;
+  const meta=document.getElementById('moPaymentProofFileMeta');if(meta)meta.textContent=(file.size/1024/1024).toFixed(2)+' MB · Ready to submit';
+  const preview=document.getElementById('moPaymentProofPreview');if(preview)preview.style.display='grid';
+  const success=document.getElementById('moProofSuccess');if(success)success.style.display='block';
+}
+// SECURITY: validate the receipt again at the upload boundary. Browser-side
+// checks improve UX; Supabase Storage policies remain the real access control.
+async function moUploadPaymentProof(file,orderId){
+  const allowedTypes={ 'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp' };
+  if(!file || !allowedTypes[file.type]) throw new Error('Please upload a JPG, PNG, or WEBP payment receipt.');
+  if(file.size<=0 || file.size>8*1024*1024) throw new Error('Payment receipt must be between 1 byte and 8 MB.');
+  const ext=allowedTypes[file.type];
+  const safeOrderId=String(orderId||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80);
+  if(!safeOrderId) throw new Error('Invalid order reference for receipt upload.');
+  const path='customer-receipts/'+safeOrderId+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)+'.'+ext;
+  const result=await moCloud.storage.from('mo-payment-proofs').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
+  if(result.error)throw result.error;
+  return path;
+}
+
+// Resolve current Supabase IDs and legacy IDs saved in older shopping carts.
+function moProductFingerprint(p){
+  const name=String(p?.name??p?.title??'').trim().toLowerCase().replace(/\s+/g,' ');
+  const image=String(p?.image??p?.imageUrl??p?.photo??'').trim().split('?')[0];
+  return name && image ? name+'|'+image : '';
+}
+function moFindProduct(id){
+  const key=String(id??'');
+  if(!key)return null;
+  return products.find(p=>String(p.id)===key||(Array.isArray(p._moIds)&&p._moIds.some(x=>String(x)===key)))||null;
+}
+function moSameCartProduct(a,b){
+  const pa=moFindProduct(a),pb=moFindProduct(b);
+  return pa&&pb ? String(pa.id)===String(pb.id) : String(a??'')===String(b??'');
+}
+async function moLoadStorefrontCloud(showMessage=false){
+  try{
+    const previousProducts=Array.isArray(products)?products.slice():[];
+    const cachedProducts=DB.get('mo_products',[]);
+    const legacyProducts=[...previousProducts,...(Array.isArray(cachedProducts)?cachedProducts:[])];
+    const [pr,sr]=await Promise.all([moCloud.from('mo_products').select('id,data'),moCloud.from('mo_settings').select('id,data').eq('id','store').maybeSingle()]);
+    if(pr.error)throw pr.error; if(sr.error)throw sr.error;
+    // Keep both Supabase row IDs and historical JSON IDs so carts created by older
+    // versions continue to resolve after a product row is refreshed.
+    const incoming=(pr.data||[]).map(row=>{
+      const data=(row&&row.data&&typeof row.data==='object')?{...row.data}:{};
+      const rowId=String(row?.id??data.id??'');
+      const dataId=String(data.id??'');
+      const aliases=[rowId,dataId,...(Array.isArray(data._moIds)?data._moIds.map(String):[])].filter(Boolean);
+      const rawStock=data.stock??data.quantity??data.stockQty??data.stock_quantity??data.availableStock??data.inventory;
+      const n=rawStock===undefined||rawStock===null||rawStock===''?0:Number(rawStock);
+      const product={...data,id:rowId||dataId,_moIds:[...new Set(aliases)],stock:Number.isFinite(n)?Math.max(0,n):0};
+      if(product.stockByVariant&&typeof product.stockByVariant==='object')product.stock=moTotalVariantStock(product);
+      return product;
+    }).filter(p=>p.id);
+    // Recover older IDs from the browser's last known catalog. Fingerprint matching
+    // is deliberately limited to unique name+image pairs to avoid linking the wrong item.
+    const incomingById=new Map();
+    incoming.forEach(p=>[p.id,...p._moIds].forEach(id=>incomingById.set(String(id),p)));
+    const fingerprints=new Map();
+    incoming.forEach(p=>{const fp=moProductFingerprint(p);if(fp){if(!fingerprints.has(fp))fingerprints.set(fp,[]);fingerprints.get(fp).push(p);}});
+    legacyProducts.forEach(old=>{
+      if(!old)return;
+      const oldIds=[old.id,...(Array.isArray(old._moIds)?old._moIds:[])].filter(v=>v!==undefined&&v!==null).map(String);
+      let target=oldIds.map(id=>incomingById.get(id)).find(Boolean);
+      if(!target){
+        const matches=fingerprints.get(moProductFingerprint(old))||[];
+        if(matches.length===1)target=matches[0];
+      }
+      if(target)target._moIds=[...new Set([...(target._moIds||[]),...oldIds])];
+    });
+    products=incoming;
+    // Drop cart entries whose products were deleted from the shared catalog,
+    // resolve legacy IDs to the current row ID, and normalize saved quantities.
+    normalizeCartAgainstProducts();
+    if(sr.data?.data)settings={...settings,...sr.data.data,payments:['KBZPay'],paymentDetails:sr.data.data.paymentDetails||{},paymentQR:sr.data.data.paymentQR||{}};
+    else settings={...settings,payments:['KBZPay'],paymentDetails:{},paymentQR:{}};
+    moStoreCloudReady=true; DB.set('mo_products',products);DB.set('mo_settings',settings);
+    renderCategories();renderProducts();renderSettings();
+    const status=document.getElementById('storeCloudStatus');if(status)status.textContent='LIVE STORE';
+    // Keep stock counts and availability current while the storefront remains open.
+    if(!window.__moStoreRealtimeChannel){
+      window.__moStoreRealtimeChannel=moCloud.channel('mo-storefront-live-inventory')
+        .on('postgres_changes',{event:'*',schema:'public',table:'mo_products'},()=>moLoadStorefrontCloud(false))
+        .subscribe((state,error)=>{if(state==='CHANNEL_ERROR'||state==='TIMED_OUT')console.warn('Storefront live inventory sync:',state,error||'');});
+    }
+    return true;
+  }catch(err){
+    console.error('Collection By MO store sync:',err);
+    const status=document.getElementById('storeCloudStatus');if(status)status.textContent='STORE CONNECTION ISSUE';
+    if(showMessage)toast('Could not load the shared store: '+(err.message||'Check Supabase read permissions.'));
+    return false;
+  }
+}
+window.addEventListener('load',()=>{moLoadStorefrontCloud(false);});
+window.addEventListener('storage',event=>{
+  if(event.key==='mo_wishlist'){
+    try{wishlist=Array.isArray(JSON.parse(event.newValue||'[]'))?JSON.parse(event.newValue||'[]').map(String):[];}catch(error){wishlist=[];}
+    renderProducts();
+    const modal=document.querySelector('.wishlist-modal');if(modal)openWishlist();
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)moLoadStorefrontCloud(false);});
+window.addEventListener('focus',()=>moLoadStorefrontCloud(false));
+
+let currentCategory="All";
+
+let clickSoundEnabled=true;
+
+/* =====================================
+   SOUND
+===================================== */
+
+function playClick(){
+
+    if(!clickSoundEnabled) return;
+
+    try{
+
+        const ctx=new AudioContext();
+
+        const oscillator=ctx.createOscillator();
+
+        const gain=ctx.createGain();
+
+        oscillator.connect(gain);
+
+        gain.connect(ctx.destination);
+
+        oscillator.frequency.value=700;
+
+        gain.gain.value=.025;
+
+        oscillator.start();
+
+        oscillator.stop(ctx.currentTime+.035);
+
+    }catch(e){}
+
+}
+
+document.addEventListener("click",function(e){
+
+    if(e.target.closest("button")) playClick();
+
+});
+
+/* =====================================
+   UTILITIES
+===================================== */
+
+function escapeHTML(str){
+
+    return String(str??"").replace(/[&<>"']/g,function(m){
+
+        return {
+
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+
+        }[m];
+
+    });
+
+}
+
+function money(amount){
+
+    return Number(amount||0).toLocaleString()+" "+settings.currency;
+
+}
+
+// Product prices are managed in the Admin Domain and saved with each Supabase product record.
+function moPriceForProductSize(product,size){
+    const sizeKey=String(size??'').trim().toUpperCase().replace(/\s+/g,' ');
+    const prices=product?.sizePrices&&typeof product.sizePrices==='object'?product.sizePrices:{};
+    const match=Object.keys(prices).find(key=>String(key).trim().toUpperCase().replace(/\s+/g,' ')===sizeKey);
+    if(match!==undefined){const value=Number(prices[match]);return Number.isFinite(value)&&value>0?value:0;}
+    // Compatibility for older products that only have one base price.
+    const existing=Number(product?.price);
+    return Number.isFinite(existing)&&existing>0?existing:0;
+}
+function moProductPriceSummary(product){
+    const sizes=Array.isArray(product?.sizes)&&product.sizes.length?product.sizes:['Free Size'];
+    return sizes.map(size=>{const price=moPriceForProductSize(product,size);return `${escapeHTML(size)} · ${price>0?money(price):'Price not set'}`;}).join('<br>');
+}
+function moCartItemUnitPrice(item){
+    const product=moFindProduct(item?.id);
+    return moPriceForProductSize(product,item?.size);
+}
+function moCartItemLineTotal(item){return moCartItemUnitPrice(item)*Math.max(1,Math.floor(Number(item?.qty)||1));}
+
+function saveAll(){
+
+    DB.set("mo_products",products);
+
+    DB.set("mo_cart",cart);
+
+    DB.set("mo_orders",orders);
+
+    DB.set("mo_settings",settings);
+
+}
+
+function toast(message){
+
+    const div=document.createElement("div");
+
+    div.className="toast";
+
+    div.textContent=message;
+
+    document.body.appendChild(div);
+
+    setTimeout(()=>div.remove(),2800);
+
+}
+
+function imagePlaceholder(){
+
+    return "https://placehold.co/600x800/eaf1eb/173f32?text=Collection+by+MO";
+
+}
+
+/* =====================================
+   SAMPLE PRODUCTS
+===================================== */
+
+if(products.length===0){ products=[]; }
+
+/* =====================================
+   CUSTOMER STORE
+===================================== */
+
+function renderCategories(){
+
+    const cats=["All",...new Set(products.map(p=>p.category))];
+
+    document.getElementById("categories").innerHTML=
+
+    cats.map(c=>`
+
+        <button class="category-btn ${c===currentCategory?'active':''}"
+
+        onclick="filterCategory('${escapeHTML(c)}')">
+
+        ${escapeHTML(c.toUpperCase())}
+
+        </button>
+
+    `).join("");
+
+}
+
+function renderProducts(){
+    const q=(document.getElementById("shopSearch")?.value||"").trim().toLowerCase();
+    let list=products.filter(p=>(currentCategory==="All"||p.category===currentCategory)&&(!q||[p.name,p.category,p.description,...(p.colors||[]),...(p.sizes||[])].join(" ").toLowerCase().includes(q)));
+    const sort=document.getElementById("shopSort")?.value||"featured";
+    if(sort==="name-asc")list.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+    if(sort==="name-desc")list.sort((a,b)=>(b.name||"").localeCompare(a.name||""));
+    if(sort==="stock")list.sort((a,b)=>moTotalVariantStock(b)-moTotalVariantStock(a));
+    const container=document.getElementById("products");if(!container)return;
+    const wc=document.getElementById("wishCount");if(wc)wc.textContent=wishlist.length;
+    if(!list.length){container.innerHTML=`<div class="empty">${q||stockOnly?"No matching pieces found. Try another search or category.":"Our collection is being prepared. Please check back soon."}</div>`;return;}
+    container.innerHTML=list.map(p=>`<div class="product-card"><button class="wish-btn ${moWishlistHas(p.id)?'active':''}" aria-label="${moWishlistHas(p.id)?'Remove':'Save'} ${escapeHTML(p.name)}" aria-pressed="${moWishlistHas(p.id)}" onclick="toggleWishlist(${moWishlistInlineArg(p.id)})">${moWishlistHas(p.id)?'♥':'♡'}</button><div class="product-image"><img src="${p.image||imagePlaceholder()}" alt="${escapeHTML(p.name)}" loading="lazy">${p.badge?`<span class="badge">${escapeHTML(p.badge)}</span>`:""}</div><div class="product-info"><div class="product-name">${escapeHTML(p.name)}</div><div class="product-description">${escapeHTML(p.category)}</div><div class="stock-note">${moTotalVariantStock(p)>0?`${moTotalVariantStock(p)} available`:'Sold out'}</div><div class="product-buttons"><button class="view-btn" onclick="viewProduct(${moWishlistInlineArg(p.id)})">DETAILS</button><button class="add-btn" ${moTotalVariantStock(p)<=0?'disabled':''} onclick="quickAdd(${moWishlistInlineArg(p.id)})">${moTotalVariantStock(p)>0?'ADD TO BAG':'SOLD OUT'}</button></div></div></div>`).join("");
+}
+function toggleWishlist(id){
+    const key=String(id);
+    const wasSaved=moWishlistHas(key);
+    wishlist=wasSaved?wishlist.filter(x=>String(x)!==key):[...wishlist,key];
+    if(!moPersistWishlist())return;
+    renderProducts();
+    const count=document.getElementById("wishCount");if(count)count.textContent=wishlist.length;
+    toast(wasSaved?"Removed from your saved pieces":"Added to your saved pieces ♡");
+    const modal=document.querySelector(".wishlist-modal");if(modal)openWishlist();
+}
+function openWishlist(){
+    // Resolve current IDs and legacy aliases so older saved items remain visible.
+    const saved=wishlist.map(id=>moFindProduct(id)).filter((p,index,arr)=>p&&arr.findIndex(x=>String(x.id)===String(p.id))===index);
+    const count=saved.length;
+    const content=count?saved.map(p=>`<article class="saved-piece"><img class="saved-piece-image" src="${p.image||imagePlaceholder()}" alt="${escapeHTML(p.name)}"><div class="saved-piece-info"><span class="saved-piece-category">${escapeHTML(p.category||'COLLECTION')}</span><h3>${escapeHTML(p.name)}</h3><p class="saved-piece-stock">${moTotalVariantStock(p)>0?`${moTotalVariantStock(p)} available`:'Currently unavailable'}</p><div class="saved-piece-actions"><button class="saved-view-btn" onclick="closeModal();viewProduct(${moWishlistInlineArg(p.id)})">VIEW DETAILS</button><button class="saved-remove-btn" onclick="toggleWishlist(${moWishlistInlineArg(p.id)})" aria-label="Remove ${escapeHTML(p.name)} from saved pieces">REMOVE</button></div></div></article>`).join(""):`<div class="wishlist-empty"><div class="wishlist-empty-icon" aria-hidden="true">♡</div><span class="wishlist-eyebrow">A LITTLE INSPIRATION</span><h3>Your collection starts here.</h3><p>Save the pieces you love and they’ll be waiting for you here whenever you return to this browser.</p><button class="wishlist-browse-btn" onclick="closeModal();scrollShop()">EXPLORE THE COLLECTION <span aria-hidden="true">→</span></button></div>`;
+    openModal(`<section class="modal-box wishlist-modal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle"><div class="wishlist-heading"><div><span class="wishlist-eyebrow">YOUR PERSONAL EDIT</span><h2 id="wishlistTitle">Your Saved Pieces</h2><p>${count?`${count} ${count===1?'piece':'pieces'} saved for later`:'Your favourite finds, all in one place.'}</p></div><button class="close-btn" onclick="closeModal()" aria-label="Close saved pieces">×</button></div>${count?`<div class="wishlist-list">${content}</div><div class="wishlist-footer"><span>${count} ${count===1?'PIECE':'PIECES'} IN YOUR EDIT</span><button onclick="closeModal();scrollShop()">CONTINUE EXPLORING →</button></div>`:content}</section>`);
+}
+
+
+function filterCategory(category){
+
+    currentCategory=category;
+
+    renderCategories();
+
+    renderProducts();
+
+}
+
+function scrollShop(){
+
+    document.getElementById("shop").scrollIntoView({
+
+        behavior:"smooth"
+
+    });
+
+}
+
+function moIsValidMyanmarMobile(phone){return /^09\d{7,9}$/.test(String(phone||''));}
+function moPhoneDigitsOnly(input){if(!input)return;input.value=input.value.replace(/[^0-9]/g,'').slice(0,11);}
+
+function openTrackOrder(){openModal(`<div class="modal-box"><div class="modal-header"><h2>Find Your Order</h2><button class="close-btn" onclick="closeModal()">×</button></div><p style="margin-bottom:12px">Enter the order number and phone number used at checkout.</p><div class="form-group"><label>ORDER NUMBER</label><input id="trackId" placeholder="MO-…"></div><div class="form-group"><label>MYANMAR PHONE NUMBER</label><input id="trackPhone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="09[0-9]{7,9}" maxlength="11" oninput="moPhoneDigitsOnly(this)" placeholder="09xxxxxxxxx" title="Enter the same Myanmar mobile number used at checkout"></div><button class="btn" onclick="trackOrderLookup()">LOOK UP ORDER</button><div id="trackResult" style="margin-top:15px"></div></div>`);}
+async function trackOrderLookup(){
+ const id=document.getElementById('trackId').value.trim();
+ const phone=document.getElementById('trackPhone').value.trim();
+ const c=document.getElementById('trackResult');
+ if(!id||!phone){c.textContent='Enter both your order number and phone number.';return;}
+ if(!moIsValidMyanmarMobile(phone)){
+   c.innerHTML='<p class="empty">Enter a valid Myanmar mobile number beginning with 09. Use the same number you entered at checkout.</p>';
+   document.getElementById('trackPhone').focus();return;
+ }
+ c.textContent='Looking up your order…';
+ try{
+   const {data,error}=await moCloud.rpc('mo_track_order',{p_order_id:id,p_phone:phone});
+   if(error)throw error;
+   const order=Array.isArray(data)?data[0]:data;
+   if(!order){c.innerHTML='<p class="empty">We could not find an order matching those details. Check the order number and checkout phone number.</p>';return;}
+   const details=order.data&&typeof order.data==='object'?order.data:order;
+   const isPaid=String(details.paymentStatus||'').toLowerCase()==='verified';
+   const paymentMessage=isPaid
+     ? `<div class="mo-payment-status mo-payment-status--confirmed"><strong>✓ PAYMENT CONFIRMED</strong><p>Collection By MO has confirmed that your payment was received.</p></div>`
+     : `<div style="padding:12px;border-radius:12px;background:#fff8e8;border:1px solid #ead8ad;color:#76551c;margin:12px 0"><strong>PAYMENT NOT YET CONFIRMED</strong><p style="margin:5px 0 0">Your order is recorded, but the shop has not confirmed receipt of payment yet.</p></div>`;
+   c.innerHTML=`<div class="admin-panel"><b>${escapeHTML(details.id||id)}</b>${paymentMessage}<p>Order status: <strong>${escapeHTML(details.status||'Pending')}</strong></p><p>Payment status: <strong>${isPaid?'Paid':'Pending'}</strong></p><p>Placed: ${escapeHTML(details.date||details.created_at||'')}</p><p>${(Array.isArray(details.items)?details.items:[]).map(i=>`${escapeHTML(i.name||'Item')} × ${Number(i.qty)||1}`).join('<br>')}</p></div>`;
+ }catch(e){
+   console.error('Collection By MO order lookup failed:',{message:e?.message,code:e?.code,details:e?.details,hint:e?.hint,error:e});
+   c.innerHTML='<p class="empty">Order lookup is temporarily unavailable. Please try again later. If the problem continues, contact the shop with your order number.</p>';
+ }
+}
+
+function openShopHelp(topic){
+ const title=topic==='size'?'Size & Fit Guide':topic==='delivery'?'Delivery & Returns':'Order Help';
+ const body=topic==='size'?'<p>Choose the size shown on each product. If you are unsure, message the shop with your measurements and the product name before ordering.</p>':topic==='delivery'?'<p>Delivery timing, delivery fees, exchanges and return eligibility must be confirmed with the shop before placing an order. Contact us using the Messenger link or phone shown below.</p>':'<p>For order questions, payment confirmation, stock checks or delivery updates, contact the shop and include your order number and phone number.</p><p>After checkout, keep your order number. Use <b>Track Order</b> to check status where your order data is available.</p>';
+ openModal(`<div class=\"modal-box\"><div class=\"modal-header\"><h2>${title}</h2><button class=\"close-btn\" onclick=\"closeModal()\">×</button></div>${body}<p style=\"margin-top:14px;font-size:12px;color:#777\">Please confirm shop policies directly with Collection by MO. Order lookup checks the shared store securely using your order number and phone number.</p></div>`);
+}
+
+function openSearch(){openModal(`<div class="modal-box"><div class="modal-header"><h2>Search Collection</h2><button class="close-btn" onclick="closeModal()">×</button></div><input id="searchInput" placeholder="Search pieces, colors, sizes…" style="width:100%;padding:15px;border:1px solid #ddd"><div id="searchResults" style="margin-top:20px"></div></div>`);const input=document.getElementById('searchInput');const render=()=>{const q=input.value.toLowerCase().trim();const result=products.filter(p=>[p.name,p.category,p.description,...(p.colors||[]),...(p.sizes||[])].join(' ').toLowerCase().includes(q));document.getElementById('searchResults').innerHTML=result.map(p=>`<div style="padding:12px;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:center"><img src="${p.image||imagePlaceholder()}" style="width:54px;height:64px;object-fit:cover"><div style="flex:1"><b>${escapeHTML(p.name)}</b><small style="display:block">${escapeHTML(p.category)} · ${Number(p.stock)>0?'In stock':'Sold out'}</small></div><button class="small-btn edit-btn" onclick="viewProduct(${p.id})">VIEW</button></div>`).join('')||'<div class="empty">No results found.</div>';};input.addEventListener('input',render);render();}
+
+
+function viewProduct(id){
+
+    const p=moFindProduct(id);
+
+    if(!p)return;
+
+    openModal(`
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <h2>Product Details</h2>
+
+                <button class="close-btn" onclick="closeModal()">×</button>
+
+            </div>
+
+            <div class="detail-grid">
+
+                <img src="${p.image||imagePlaceholder()}">
+
+                <div>
+
+                    <h2 style="font-family:'Playfair Display',serif">
+
+                    ${escapeHTML(p.name)}
+
+                    </h2>
+<p class="detail-description">
+
+                    ${escapeHTML(p.description)}
+
+                    </p>
+
+                    <p style="font-size:12px;margin-bottom:15px">
+
+                    Total stock: ${moTotalVariantStock(p)}
+
+                    </p>
+
+                    <div class="form-group">
+
+                        <label>SIZE</label>
+
+                        <select id="detailSize">
+
+                            ${(p.sizes||["Free Size"]).map(s=>`
+
+                                <option>${escapeHTML(s)}</option>
+
+                            `).join("")}
+
+                        </select>
+                        <p id="detailSizePrice" style="font-size:13px;font-weight:600;color:var(--green,#245b43);margin:8px 0 0">${moPriceForProductSize(p,(p.sizes||["Free Size"])[0])>0?'Price: '+money(moPriceForProductSize(p,(p.sizes||["Free Size"])[0])):'Price not available yet'}</p>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>COLOR</label>
+
+                        <select id="detailColor">
+
+                            ${(p.colors||["Default"]).map(c=>`
+
+                                <option>${escapeHTML(c)}</option>
+
+                            `).join("")}
+
+                        </select>
+
+                    </div>
+                    <div id="detailVariantStock" style="padding:12px 14px;margin:10px 0 16px;border-radius:10px;background:#f0f5ef;color:#244b38;font-size:13px;font-weight:700" aria-live="polite"></div>
+                    <div class="form-group">
+                        <label>QUANTITY</label>
+                        <input id="detailQty" type="number" min="1" step="1" value="1" inputmode="numeric" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px">
+                    </div>
+
+                    <button class="btn" style="width:100%"
+
+                    onclick="addToCart(${p.id},
+
+                    document.getElementById('detailSize').value,
+
+                    document.getElementById('detailColor').value,
+                    Number(document.getElementById('detailQty').value)||1)">
+
+                    ADD TO BAG
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `);
+    const sizeSelect=document.getElementById('detailSize');
+    const colorSelect=document.getElementById('detailColor');
+    const sizePrice=document.getElementById('detailSizePrice');
+    const stockNote=document.getElementById('detailVariantStock');
+    const quantityInput=document.getElementById('detailQty');
+    function updateSelectedVariantStock(){
+        const available=moVariantStock(p,sizeSelect?.value,colorSelect?.value);
+        if(stockNote)stockNote.textContent=available>0?`${available} available for ${sizeSelect.value} / ${colorSelect.value}`:`Sold out for ${sizeSelect?.value||''} / ${colorSelect?.value||''}`;
+        if(quantityInput){
+            quantityInput.max=String(Math.max(1,available));
+            quantityInput.disabled=available<=0;
+            if(available>0&&Number(quantityInput.value)>available)quantityInput.value=String(available);
+            if(available<=0)quantityInput.value="1";
+        }
+        const addButton=document.querySelector('#modalRoot .modal button[onclick^="addToCart"]');
+        if(addButton){addButton.disabled=available<=0;addButton.textContent=available>0?'ADD TO BAG':'SOLD OUT';}
+    }
+    if(sizeSelect&&sizePrice)sizeSelect.addEventListener('change',()=>{sizePrice.textContent='Price: '+money(moPriceForProductSize(p,sizeSelect.value));updateSelectedVariantStock();});
+    if(colorSelect)colorSelect.addEventListener('change',updateSelectedVariantStock);
+    if(quantityInput)quantityInput.addEventListener('change',()=>{const available=moVariantStock(p,sizeSelect.value,colorSelect.value);const value=Math.max(1,Math.floor(Number(quantityInput.value)||1));quantityInput.value=String(Math.min(value,Math.max(1,available)));});
+    updateSelectedVariantStock();
+
+}
+
+function quickAdd(id){
+
+    const p=moFindProduct(id);
+
+    if(!p)return;
+
+    addToCart(
+
+        id,
+
+        p.sizes?.[0]||"Free Size",
+
+        p.colors?.[0]||"Default"
+
+    );
+
+}
+
+/* =====================================
+   CART
+===================================== */
+
+
+function moVariantStock(product,size,color){
+  const matrix=product?.stockByVariant;
+  if(matrix&&typeof matrix==='object'){
+    const sizeKey=Object.keys(matrix).find(k=>String(k).trim().toLowerCase()===String(size??'Free Size').trim().toLowerCase());
+    if(sizeKey!==undefined){const colors=matrix[sizeKey]||{};const colorKey=Object.keys(colors).find(k=>String(k).trim().toLowerCase()===String(color??'Default').trim().toLowerCase());return colorKey===undefined?0:Math.max(0,Number(colors[colorKey])||0);}
+    return 0;
+  }
+  return Math.max(0,Number(product?.stock)||0);
+}
+function moTotalVariantStock(product){const matrix=product?.stockByVariant;if(!matrix||typeof matrix!=='object')return Math.max(0,Number(product?.stock)||0);return Object.values(matrix).reduce((sum,colors)=>sum+Object.values(colors||{}).reduce((n,v)=>n+Math.max(0,Number(v)||0),0),0);}
+
+function moCartText(value){return String(value??'').trim().replace(/\s+/g,' ').toLowerCase();}
+
+function normalizeCartAgainstProducts(){
+    if(!Array.isArray(cart)) cart=[];
+    const cleaned=[];
+    const index=new Map();
+    for(const raw of cart){
+        if(!raw || typeof raw!=='object') continue;
+        const p=moFindProduct(raw.id);
+        if(!p) continue; // The product was removed from the shared catalog.
+        const qty=Math.floor(Number(raw.qty));
+        if(!Number.isFinite(qty)||qty<=0) continue;
+        const size=String(raw.size??'Free Size');
+        const color=String(raw.color??'Default');
+        const key=[String(p.id),moCartText(size),moCartText(color)].join('|');
+        if(index.has(key)){
+            cleaned[index.get(key)].qty+=qty;
+        }else{
+            index.set(key,cleaned.length);
+            cleaned.push({id:String(p.id),size,color,qty});
+        }
+    }
+    cart=cleaned;
+    saveAll();
+    renderCartCount();
+    return cart;
+}
+
+function addToCart(id,size,color,requestedQty=1){
+    const p=moFindProduct(id);
+    if(!p)return;
+    const selectedPrice=moPriceForProductSize(p,size);
+    if(!(selectedPrice>0)){toast('This size does not have a price yet. Please contact the store.');return;}
+    const stock=moVariantStock(p,size,color);
+    if(stock<=0){toast('This size and color are out of stock.');return;}
+    const qty=Math.max(1,Math.floor(Number(requestedQty)||1));
+    normalizeCartAgainstProducts();
+    const existing=cart.find(x=>moSameCartProduct(x.id,id)&&moCartText(x.size)===moCartText(size)&&moCartText(x.color)===moCartText(color));
+    if(existing){
+        if(Number(existing.qty)+qty>stock){toast(`Only ${Math.max(0,stock-Number(existing.qty))} more available for this size and color.`);return;}
+        existing.qty=Number(existing.qty)+qty;
+    }else{
+        if(qty>stock){toast(`Only ${stock} available for this size and color.`);return;}
+        cart.push({id:String(p.id),size:String(size??'Free Size'),color:String(color??'Default'),qty});
+    }
+    saveAll();
+    renderCartCount();
+    closeModal();
+    toast('Added to your shopping bag ♡');
+}
+
+function renderCartCount(){
+    const badge=document.getElementById('cartCount');
+    if(!badge)return;
+    const count=Array.isArray(cart)?cart.reduce((sum,item)=>sum+Math.max(0,Math.floor(Number(item?.qty)||0)),0):0;
+    badge.textContent=String(count);
+    badge.classList.toggle('hidden',count===0);
+    badge.setAttribute('aria-label',count+' items in shopping bag');
+}
+
+function cartTotal(){
+    return cart.reduce((sum,item)=>{const p=moFindProduct(item.id);return sum+(p?moCartItemLineTotal(item):0);},0);
+}
+
+function openCart(){
+    normalizeCartAgainstProducts();
+    renderCart();
+}
+
+function renderCart(){
+    normalizeCartAgainstProducts();
+    let html=`<div class="modal-box"><div class="modal-header"><h2>Your Shopping Bag</h2><button class="close-btn" onclick="closeModal()" aria-label="Close shopping bag">×</button></div>`;
+    if(!cart.length){
+        html+=`<div class="empty">Your shopping bag is empty ♡</div><button class="btn btn-outline" style="width:100%;margin-top:18px" onclick="closeModal();scrollShop()">CONTINUE SHOPPING</button>`;
+    }else{
+        html+=cart.map(item=>{
+            const p=moFindProduct(item.id);
+            if(!p)return '';
+            const id=JSON.stringify(String(item.id));
+            const size=JSON.stringify(String(item.size??''));
+            const color=JSON.stringify(String(item.color??''));
+            return `<div class="cart-item"><img src="${escapeHTML(p.image||imagePlaceholder())}" alt="${escapeHTML(p.name)}"><div class="cart-item-info"><h4>${escapeHTML(p.name)}</h4><p>Size: ${escapeHTML(item.size)}</p><p>Color: ${escapeHTML(item.color)}</p><p style="font-size:12px;color:var(--muted)">Unit price: ${moCartItemUnitPrice(item)>0?money(moCartItemUnitPrice(item)):'Price not set'} · Line total: <strong>${moCartItemUnitPrice(item)>0?money(moCartItemLineTotal(item)):'Not available'}</strong></p><div class="quantity"><button type="button" aria-label="Decrease quantity" onclick='changeQty(${id},${size},${color},-1)'>−</button><strong>${Number(item.qty)||1}</strong><button type="button" aria-label="Increase quantity" onclick='changeQty(${id},${size},${color},1)'>+</button><button type="button" onclick='removeCartItem(${id},${size},${color})' style="margin-left:auto;color:red">REMOVE</button></div></div></div>`;
+        }).join('');
+        html+=`<div class="cart-total"><span>Subtotal</span><strong>${money(cartTotal())}</strong></div><button class="btn checkout-btn" type="button" id="proceedCheckoutBtn" onclick="checkout()">PROCEED TO CHECKOUT</button><p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Your KBZPay payment QR will appear at checkout.</p>`;
+    }
+    html+='</div>';
+    openModal(html);
+}
+
+function changeQty(id,size,color,change){
+    const item=cart.find(x=>moSameCartProduct(x.id,id)&&moCartText(x.size)===moCartText(size)&&moCartText(x.color)===moCartText(color));
+    const p=moFindProduct(id);
+    if(!item||!p)return;
+    const next=Math.floor(Number(item.qty)||0)+Number(change||0);
+    if(next<=0){removeCartItem(id,size,color);return;}
+    const stock=moVariantStock(p,size,color);
+    if(next>stock){item.qty=stock;toast('Stock limit reached for this size and color.');}
+    else item.qty=next;
+    normalizeCartAgainstProducts();
+    renderCart();
+}
+
+function removeCartItem(id,size,color){
+    cart=cart.filter(x=>!(moSameCartProduct(x.id,id)&&moCartText(x.size)===moCartText(size)&&moCartText(x.color)===moCartText(color)));
+    normalizeCartAgainstProducts();
+    renderCart();
+}
+
+/* =====================================
+   CHECKOUT
+===================================== */
+
+async function checkout(){
+    normalizeCartAgainstProducts();
+    if(!cart.length){toast('Your bag is empty.');renderCart();return;}
+    const proceed=document.getElementById('proceedCheckoutBtn');
+    if(proceed){proceed.disabled=true;proceed.textContent='CHECKING AVAILABILITY…';}
+    // Refresh the shared catalog, then reconcile old cart IDs before validating stock.
+    let cloudLoaded=false;
+    try{cloudLoaded=await moLoadStorefrontCloud(true);}catch(err){console.error('Checkout catalog refresh failed:',err);}
+    normalizeCartAgainstProducts();
+    if(!cart.length){toast('Some items were removed because they are no longer available.');renderCart();return;}
+    if(!cloudLoaded){
+        if(proceed){proceed.disabled=false;proceed.textContent='PROCEED TO CHECKOUT';}
+        toast('The live store could not be reached. Please check your connection and try again.');
+        return;
+    }
+
+    const unavailable=[];
+    for(const item of cart){
+        const p=moFindProduct(item.id);
+        if(p && !(moPriceForProductSize(p,item.size)>0)){unavailable.push(`${p.name} (${item.size}): price not set by the store`);continue;}
+        const available=p ? moVariantStock(p,item.size,item.color) : 0;
+        const wanted=Math.max(1,Math.floor(Number(item.qty)||1));
+        if(!p || !Number.isFinite(available) || available<wanted){
+            unavailable.push(p ? `${p.name} (${item.size}, ${item.color}): ${Math.max(0,available)} left, ${wanted} requested` : `An item in your bag is no longer available`);
+        }
+    }
+    if(unavailable.length){
+        toast(unavailable.slice(0,2).join(" · "));
+        openCart();
+        return;
+    }
+
+    openModal(`
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <h2>Checkout</h2>
+
+                <button class="close-btn" onclick="closeModal()">×</button>
+
+            </div>
+
+            <form id="checkoutForm">
+
+                <div class="form-group">
+
+                    <label>FULL NAME</label>
+
+                    <input id="customerName" required
+
+                    placeholder="Your name">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>PHONE NUMBER</label>
+
+                    <input id="customerPhone" required type="tel" inputmode="numeric" autocomplete="tel-national"
+                    pattern="09[0-9]{7,9}" maxlength="11" oninput="moPhoneDigitsOnly(this)"
+                    placeholder="09xxxxxxxxx" title="Enter a Myanmar mobile number beginning with 09, using 9 to 11 digits total">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>DELIVERY ADDRESS</label>
+
+                    <textarea id="customerAddress" required
+
+                    placeholder="Township, street, detailed address"></textarea>
+
+                </div>
+
+                <div class="form-group">
+                    <label>PAYMENT METHOD</label>
+                    <div style="padding:13px 15px;border:1px solid #ead8d5;border-radius:12px;background:#fffdfb;font-weight:700;color:#173f32">KBZPay only</div>
+                    <input id="paymentMethod" type="hidden" value="KBZPay">
+                </div>
+
+                <div id="paymentInstructions"></div>
+
+                <div class="form-group">
+
+                    <label>ORDER NOTES (OPTIONAL)</label>
+
+                    <textarea id="customerNotes"
+
+                    placeholder="Additional requests..."></textarea>
+
+                </div>
+<button class="btn checkout-btn" type="submit">
+
+                    SUBMIT ORDER & RECEIPT
+
+                </button>
+
+            </form>
+
+        </div>
+
+    `);
+
+    document.getElementById("paymentMethod").addEventListener("change",showPaymentInfo);
+
+    showPaymentInfo();
+
+    document.getElementById("checkoutForm").onsubmit=function(e){
+
+        e.preventDefault();
+
+        placeOrder();
+
+    };
+
+}
+
+function showPaymentInfo(){
+    const qr=settings.paymentQR?.KBZPay || MO_KPAY_MERCHANT_QR_FALLBACK;
+    const details=settings.paymentDetails?.KBZPay||"";
+    document.getElementById("paymentInstructions").innerHTML=`
+      <div class="kpay-panel">
+        <div style="font-family:'Playfair Display',serif;font-size:23px;color:#173f32">Pay securely with KBZPay</div>
+        <p class="kpay-step" style="margin:8px auto 12px;max-width:430px">Follow these three steps in your KBZPay app. Check the merchant details and amount before confirming.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:470px;margin:0 auto 12px">
+          <div style="padding:10px 5px;border-radius:12px;background:#fff"><b style="display:block;color:#b77f83;font-size:17px">01</b><span style="font-size:10px;color:#536157">Open KBZPay</span></div>
+          <div style="padding:10px 5px;border-radius:12px;background:#fff"><b style="display:block;color:#b77f83;font-size:17px">02</b><span style="font-size:10px;color:#536157">Choose Scan / QR</span></div>
+          <div style="padding:10px 5px;border-radius:12px;background:#fff"><b style="display:block;color:#b77f83;font-size:17px">03</b><span style="font-size:10px;color:#536157">Scan this QR</span></div>
+        </div>
+        ${qr?`<img class="kpay-qr" src="${qr}" alt="Official Collection by MO KBZPay merchant QR"><div class="kpay-merchant">Merchant: Ei Mo Khin · Account ending 0251</div><a class="kpay-action" href="${qr}" download="Collection-by-MO-KBZPay-QR">SAVE QR IMAGE</a>`:`<div style="margin:14px auto;padding:18px;border:1px dashed #c7a86c;border-radius:12px;max-width:300px;background:#fff;color:#8b5d48;font-size:12px">KBZPay QR is temporarily unavailable. Please contact the shop before paying.</div>`}
+        ${details?`<p class="kpay-step" style="margin-top:12px">${escapeHTML(details).replace(/\\n/g,"<br>")}</p>`:""}
+        <div class="kpay-safety"><b>Payment safety</b><br>Use a second device to scan this QR, or save the image and open it in KBZPay if your app supports QR image import. Make sure the merchant name and amount match before confirming. Never pay if anything looks incorrect.</div>
+        <section class="mo-proof-upload" aria-label="Upload KBZPay payment receipt">
+          <div class="mo-proof-heading"><span class="mo-proof-icon">↥</span><div><div class="mo-proof-title">Your payment receipt</div><div style="font-size:10px;color:#829083;margin-top:3px">One final step to complete your order</div></div></div>
+          <p class="mo-proof-sub">After paying in KBZPay, upload a screenshot or photo of the successful transaction. Our team will review it with your order.</p>
+          <label class="mo-proof-drop" for="moPaymentProofInput"><span style="font-size:22px;color:#39734d">＋</span><strong>Choose receipt image</strong><small>JPG · PNG · WEBP · HEIC · Up to 8 MB</small></label>
+          <input id="moPaymentProofInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" onchange="moHandlePaymentProof(this)">
+          <div class="mo-proof-preview" id="moPaymentProofPreview"><img id="moPaymentProofPreviewImage" alt="Payment receipt preview"><div><div class="mo-proof-file-name" id="moPaymentProofFileName"></div><div class="mo-proof-file-meta" id="moPaymentProofFileMeta"></div></div><button class="mo-proof-remove" type="button" onclick="moResetPaymentProof()">REMOVE</button></div>
+          <div class="mo-proof-success" id="moProofSuccess">✓ Receipt selected and ready to upload</div>
+          <div class="mo-proof-required">Receipt image is required to submit this KBZPay order. Please hide unrelated personal information before uploading.</div>
+        </section>
+      </div>`;
+}
+
+async function placeOrder(){
+    const submitButton=document.querySelector('#checkoutForm button[type="submit"]');
+    if(submitButton){submitButton.disabled=true;submitButton.textContent="CHECKING LIVE STOCK…";}
+    const live=await moLoadStorefrontCloud(true);
+    if(!live){if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}return;}
+    const stockIssues=[];
+    for(const item of cart){const p=moFindProduct(item.id);if(!p||moVariantStock(p,item.size,item.color)<Number(item.qty)){stockIssues.push(p?`${p.name} (${item.size}, ${item.color}) has only ${moVariantStock(p,item.size,item.color)} left`:'An item in your bag is no longer available');}}
+    if(stockIssues.length){toast(stockIssues.join(' · '));if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}closeModal();openCart();return;}
+
+    const name=document.getElementById("customerName").value.trim();
+
+    const phone=document.getElementById("customerPhone").value.trim();
+
+    const address=document.getElementById("customerAddress").value.trim();
+
+    const payment=document.getElementById("paymentMethod").value;
+
+    const notes=document.getElementById("customerNotes").value.trim();
+
+    if(!(settings.paymentQR?.KBZPay || MO_KPAY_MERCHANT_QR_FALLBACK)){toast("KBZPay QR is unavailable. Please contact the shop.");if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}return;}
+
+    if(!name||!phone||!address){
+
+        toast("Please complete all required fields.");
+        if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}
+        return;
+    }
+    if(!moIsValidMyanmarMobile(phone)){
+        toast("Enter a valid Myanmar mobile number beginning with 09 (9 to 11 digits total).");
+        const phoneField=document.getElementById("customerPhone");if(phoneField)phoneField.focus();
+        if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}
+        return;
+    }
+    if(!moPaymentProofFile){
+        toast("Please upload your successful KBZPay receipt before submitting.");
+        if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}
+        document.getElementById('moPaymentProofInput')?.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+    }
+
+    const order={
+
+        id:"MO-"+Date.now(),
+
+        date:new Date().toLocaleString(),
+        createdAt:new Date().toISOString(),
+        total:cartTotal(),
+
+        customer:name,
+
+        phone,
+
+        address,
+
+        payment:"KBZPay",
+        paymentStatus:"Pending verification",
+        status:"Pending",
+        notes,
+
+        items:cart.map(item=>{
+
+            const p=moFindProduct(item.id);
+
+            return{
+                productId:String(p.id),
+                name:p.name,
+                size:item.size,
+
+                color:item.color,
+                unitPrice:moCartItemUnitPrice(item),
+                lineTotal:moCartItemLineTotal(item),
+                qty:Math.max(1,Math.floor(Number(item.qty)||1))
+
+            };
+
+        }),
+
+
+        status:"Pending"
+
+    };
+
+    let uploadedProofPath=null;
+    let submissionStage='receipt image upload';
+    try{
+      if(!navigator.onLine)throw new Error('Your device appears to be offline. Reconnect and try again.');
+      if(submitButton)submitButton.textContent='UPLOADING RECEIPT…';
+      uploadedProofPath=await moUploadPaymentProof(moPaymentProofFile,order.id);
+      order.paymentProofPath=uploadedProofPath;
+      order.paymentProofName=moPaymentProofFile.name;
+      order.paymentProofSubmittedAt=new Date().toISOString();
+      order.paymentProofType=moPaymentProofFile.type||'image';
+      submissionStage='order database save';
+      if(submitButton)submitButton.textContent='SUBMITTING ORDER…';
+      const cloudOrder=await moCloud.from('mo_orders').insert({id:String(order.id),phone:String(order.phone),data:order});
+      if(cloudOrder.error)throw cloudOrder.error;
+    }catch(err){
+      const detail=String(err?.message||err?.error_description||err||'Unknown Supabase error');
+      console.error('Collection By MO submission failed at '+submissionStage+':',{
+        message:detail,code:err?.code,status:err?.status,statusCode:err?.statusCode,
+        details:err?.details,hint:err?.hint,error:err
+      });
+      if(uploadedProofPath){try{const cleanup=await moCloud.storage.from('mo-payment-proofs').remove([uploadedProofPath]);if(cleanup.error)console.warn('Receipt cleanup failed:',cleanup.error);}catch(cleanupError){console.warn('Receipt cleanup failed:',cleanupError);}}
+      const friendly=detail.toLowerCase().includes('row-level security')
+        ? (submissionStage==='receipt image upload'
+          ? 'Supabase blocked receipt upload. Check the mo-payment-proofs Storage INSERT policy.'
+          : 'Supabase blocked order saving. The mo_orders table needs an INSERT policy for anon customers.')
+        : detail.toLowerCase().includes('bucket')
+          ? 'The mo-payment-proofs Storage bucket is missing or inaccessible. Create the bucket and check its upload policy.'
+          : detail.toLowerCase().includes('failed to fetch')||detail.toLowerCase().includes('network')
+            ? 'Could not reach Supabase. Check the internet connection and Supabase project URL.'
+            : 'Could not complete '+submissionStage+': '+detail;
+      toast(friendly);
+      if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}
+      return;
+    }
+    orders.unshift(order);
+
+    /* Stock is controlled by the admin after the order is reviewed. */
+
+    saveAll();
+
+    const orderText=makeOrderText(order);
+
+    moResetPaymentProof();
+    closeModal();
+
+    cart=[];
+
+    saveAll();
+
+    renderCartCount();
+
+    showOrderSuccess(order,orderText);
+
+}
+
+function makeOrderText(order){
+
+    let text=
+
+    "COLLECTION BY MO - NEW ORDER\n\n"+
+
+    "Order: "+order.id+"\n"+
+
+    "Customer: "+order.customer+"\n"+
+
+    "Phone: "+order.phone+"\n"+
+
+    "Address: "+order.address+"\n"+
+
+    "Payment: KBZPay\n"+
+    "Amount: "+money(order.total||0)+"\n\n"+
+
+    "ITEMS:\n";
+
+    order.items.forEach(item=>{
+
+        text+=
+
+        item.name+
+
+        " | "+item.size+
+
+        " | "+item.color+
+
+        " | Qty: "+item.qty+
+
+        "\n";
+
+    });
+
+
+
+    if(order.notes){
+
+        text+="\nNotes: "+order.notes;
+
+    }
+
+    return text;
+
+}
+
+function showOrderSuccess(order,text){
+
+    openModal(`
+
+        <div class="modal-box" style="text-align:center">
+
+            <div style="font-size:45px;color:var(--green)">✓</div>
+
+            <h2 style="font-family:'Playfair Display',serif;margin:15px">
+
+            Order Placed!
+
+            </h2>
+
+            <p style="font-size:13px;line-height:2">
+
+            Your order number is:<br>
+
+            <b>${order.id}</b><br><br>
+
+            Please send your order details to our shop
+
+            to confirm your purchase.
+
+            </p>
+
+            <button class="btn" style="width:100%;margin-top:20px"
+
+            onclick="sendOrderToShop(${JSON.stringify(text).replace(/"/g,'&quot;')})">
+
+            SEND ORDER TO SHOP
+
+            </button>
+
+            <button class="btn btn-outline"
+
+            style="width:100%;margin-top:10px"
+
+            onclick="copyOrder(${JSON.stringify(text).replace(/"/g,'&quot;')})">
+
+            COPY ORDER DETAILS
+
+            </button>
+
+        </div>
+
+    `);
+
+}
+
+async function copyOrder(text){
+
+    try{
+
+        await navigator.clipboard.writeText(text);
+
+        toast("Order details copied!");
+
+    }catch(e){
+
+        prompt("Copy your order details:",text);
+
+    }
+
+}
+
+function sendOrderToShop(text){
+
+    copyOrder(text);
+
+    if(settings.messenger){
+
+        window.open(settings.messenger,"_blank");
+
+    }else{
+
+        toast("Copied! Please contact our Facebook page.");
+
+    }
+
+}
+
+/* =====================================
+   MODAL
+===================================== */
+
+function openModal(html){
+
+    document.getElementById("modalRoot").innerHTML=
+
+    `<div class="modal" onclick="if(event.target===this)closeModal()">
+
+        ${html}
+
+    </div>`;
+
+}
+
+function closeModal(){
+
+    document.getElementById("modalRoot").innerHTML="";
+
+}
+
+/* =====================================
+   MOBILE MENU
+===================================== */
+
+function toggleMobileMenu(){
+
+    const nav=document.querySelector(".navlinks");
+
+    if(nav.style.display==="flex"){
+
+        nav.style.display="none";
+
+    }else{
+
+        nav.style.display="flex";
+
+        nav.style.flexDirection="column";
+
+        nav.style.position="absolute";
+
+        nav.style.top="70px";
+
+        nav.style.left="0";
+
+        nav.style.width="100%";
+
+        nav.style.padding="20px";
+
+        nav.style.background="white";
+
+    }
+
+}
+
+/* =====================================
+   SETTINGS
+===================================== */
+
+function renderSettings(){
+
+    if(settings.phone){
+
+        document.getElementById("footerPhone").textContent=
+
+        settings.phone;
+
+    }
+
+    if(settings.messenger){
+
+        document.getElementById("messengerLink").href=
+
+        settings.messenger;
+
+    }
+
+}
+
+/* =====================================
+   ADMIN LOGIN
+===================================== */
+
+function renderAdminLogin(){
+
+    document.getElementById("adminApp").innerHTML=`
+
+        <div class="admin-login">
+
+            <div class="login-card">
+
+                <div class="logo">
+
+                    COLLECTION BY MO
+
+                    <small>ADMINISTRATOR</small>
+
+                </div>
+
+                <h2 style="font-family:'Playfair Display',serif;text-align:center;margin-bottom:25px">
+
+                    Welcome Back
+
+                </h2>
+
+                <form id="adminLoginForm">
+
+                    <div class="form-group">
+
+                        <label>USERNAME</label>
+
+                        <input id="adminUsername" required
+
+                        placeholder="Username">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>PASSWORD</label>
+
+                        <input id="adminPassword" type="password" required
+
+                        placeholder="Password">
+
+                    </div>
+
+                    <button class="btn" style="width:100%">
+
+                        LOGIN
+
+                    </button>
+
+                </form>
+
+                <p style="font-size:10px;color:#999;text-align:center;margin-top:20px">
+
+                    Authorized administrators only
+
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+    document.getElementById("adminLoginForm").onsubmit=function(e){
+
+        e.preventDefault();
+
+        const username=document.getElementById("adminUsername").value;
+
+        const password=document.getElementById("adminPassword").value;
+
+        if(username==="admin"&&password==="mo1234"){
+
+            sessionStorage.setItem("mo_admin_logged","true");
+
+            renderAdminDashboard();
+
+        }else{
+
+            toast("Incorrect login details.");
+
+        }
+
+    };
+
+}
+
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
+
+function renderAdminDashboard(){
+
+    document.getElementById("adminApp").innerHTML=`
+
+        <div class="admin-layout">
+
+            <aside class="admin-sidebar">
+
+                <div class="logo">
+
+                    COLLECTION BY MO
+
+                    <small>ADMIN PANEL</small>
+
+                </div>
+
+                <div class="admin-nav">
+
+                    <button class="active"
+
+                    onclick="adminTab('dashboard',this)">
+
+                    ◈ Dashboard
+
+                    </button>
+
+                    <button onclick="adminTab('products',this)">
+
+                    ▣ Products
+
+                    </button>
+
+                    <button onclick="adminTab('orders',this)">
+
+                    ▤ Orders
+
+                    </button>
+
+                    <button onclick="adminTab('settings',this)">
+
+                    ⚙ Settings
+
+                    </button>
+
+                    <button onclick="adminTab('backup',this)">
+
+                    ⇩ Backup
+
+                    </button>
+
+                    <button onclick="window.location.href=window.location.pathname">
+
+                    ↗ View Store
+
+                    </button>
+                    <button onclick="adminLogout()">
+
+                    ↪ Logout
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+            <main class="admin-main">
+
+                <div class="admin-top">
+
+                    <h1>Store Dashboard</h1>
+
+                    <button class="btn"
+
+                    onclick="adminTab('products')">
+
+                    + ADD PRODUCT
+
+                    </button>
+
+                </div>
+
+                <section id="dashboardSection"
+
+                class="admin-section active">
+<div class="admin-panel" style="border:1px solid #f0d28b;background:#fff8e8;color:#795a16">
+<h2 style="margin-bottom:8px">Important: Shared Store Not Connected</h2>
+<p style="font-size:13px;line-height:1.7">This version stores products, orders, and settings in this browser only. Other devices and domains cannot see uploads yet. A shared cloud database and image storage must be connected before customers can reliably see products or orders.</p>
+</div>
+
+                    <div class="stat-grid">
+
+                        <div class="stat-card">
+
+                            <small>Total Products</small>
+
+                            <h2 id="statProducts">0</h2>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <small>Total Orders</small>
+
+                            <h2 id="statOrders">0</h2>
+
+                        </div>
+                        <div class="stat-card"><small>Pending Orders</small><h2 id="statPending">0</h2></div>
+                        <div class="stat-card"><small>Low Stock (5 or less)</small><h2 id="statLowStock">0</h2></div>
+
+                    </div>
+
+                    <div class="admin-panel">
+
+                        <h2>Recent Orders</h2>
+
+                        <div id="recentOrders"></div>
+
+                    </div>
+
+                </section>
+
+                <section id="productsSection"
+
+                class="admin-section">
+
+                    <div class="admin-panel">
+
+                        <h2>Product Management</h2>
+
+                        <button class="btn"
+
+                        onclick="productForm()">
+
+                        + CREATE NEW PRODUCT
+
+                        </button>
+
+                        <div id="productTable"
+
+                        class="admin-table-wrap"
+
+                        style="margin-top:25px"></div>
+
+                    </div>
+
+                </section>
+
+                <section id="ordersSection"
+
+                class="admin-section">
+
+                    <div class="admin-panel">
+
+                        <h2>Order Management</h2>
+                        <div class="order-actions" style="margin:12px 0"><button class="small-btn edit-btn" onclick="exportOrdersCSV()">EXPORT ORDERS CSV</button><button class="small-btn edit-btn" onclick="adminTab('dashboard')">BACK TO DASHBOARD</button></div>
+                        <div id="orderTable"
+
+                        class="admin-table-wrap"></div>
+
+                    </div>
+
+                </section>
+
+                <section id="settingsSection"
+
+                class="admin-section">
+
+                    <div class="admin-panel">
+
+                        <h2>Store Settings</h2>
+
+                        <form id="settingsForm">
+
+                            <div class="form-group">
+
+                                <label>SHOP PHONE</label>
+
+                                <input id="settingPhone"
+
+                                value="${escapeHTML(settings.phone)}">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>FACEBOOK MESSENGER LINK</label>
+
+                                <input id="settingMessenger"
+
+                                value="${escapeHTML(settings.messenger)}"
+
+                                placeholder="https://m.me/yourpage">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>CURRENCY</label>
+
+                                <input id="settingCurrency"
+
+                                value="${escapeHTML(settings.currency)}">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>ANNOUNCEMENT</label>
+
+                                <input id="settingAnnouncement"
+
+                                value="${escapeHTML(settings.announcement)}">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>PAYMENT METHODS</label>
+
+                                <textarea id="settingPayments">${settings.payments.join("\n")}</textarea>
+
+                            </div>
+
+                            <button class="btn">
+
+                                SAVE SETTINGS
+
+                            </button>
+
+                        </form>
+
+                        <hr style="margin:30px 0;border:0;border-top:1px solid #eee">
+
+                        <h2>Payment Instructions</h2>
+
+                        <div id="paymentSettings"></div>
+
+                    </div>
+
+                </section>
+
+                <section id="backupSection"
+
+                class="admin-section">
+
+                    <div class="admin-panel">
+
+                        <h2>Backup Your Store</h2>
+
+                        <p style="font-size:13px;color:#777;margin-bottom:20px">
+
+                        Export your products, orders, and settings.
+
+                        Keep this backup somewhere safe.
+
+                        </p>
+
+                        <button class="btn"
+
+                        onclick="exportBackup()">
+
+                        DOWNLOAD BACKUP
+
+                        </button>
+
+                        <br><br>
+
+                        <label class="btn btn-outline">
+
+                            IMPORT BACKUP
+
+                            <input type="file"
+
+                            accept=".json"
+
+                            onchange="importBackup(event)"
+
+                            hidden>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    `;
+
+    refreshAdmin();
+
+}
+
+/* =====================================
+   ADMIN TABS
+===================================== */
+
+function adminTab(name,button){
+
+    document.querySelectorAll(".admin-section").forEach(s=>{
+
+        s.classList.remove("active");
+
+    });
+
+    const section=document.getElementById(name+"Section");
+
+    if(section)section.classList.add("active");
+
+    document.querySelectorAll(".admin-nav button").forEach(b=>{
+
+        b.classList.remove("active");
+
+    });
+
+    if(button)button.classList.add("active");
+
+    refreshAdmin();
+
+}
+
+function adminLogout(){
+
+    sessionStorage.removeItem("mo_admin_logged");
+
+    renderAdminLogin();
+
+}
+
+/* =====================================
+   ADMIN REFRESH
+===================================== */
+
+function refreshAdmin(){
+
+    const a=document.getElementById("statProducts");
+
+    if(!a)return;
+
+    document.getElementById("statProducts").textContent=products.length;
+
+    document.getElementById("statOrders").textContent=orders.length;
+const pending=document.getElementById("statPending");if(pending)pending.textContent=orders.filter(o=>(o.status||"Pending")==="Pending").length;
+const low=document.getElementById("statLowStock");if(low)low.textContent=products.filter(p=>Number(p.stock)<=5).length;
+renderAdminProducts();
+
+    renderAdminOrders();
+
+    renderRecentOrders();
+
+    renderPaymentSettings();
+
+}
+
+/* =====================================
+   ADMIN PRODUCTS
+===================================== */
+
+function renderAdminProducts(){
+
+    const container=document.getElementById("productTable");
+
+    if(!container)return;
+
+    container.innerHTML=`
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Image</th>
+
+                    <th>Name</th>
+
+                    
+                    <th>Stock</th>
+
+                    <th>Category</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                ${products.map(p=>`
+
+                    <tr>
+
+                        <td>
+
+                            <img class="table-img"
+
+                            src="${p.image||imagePlaceholder()}">
+
+                        </td>
+
+                        <td>${escapeHTML(p.name)}</td>
+
+                        
+                        <td><b>${Number(p.stock)||0}</b>${Number(p.stock)<=5?`<br><small style="color:#a65c3b">LOW STOCK</small>`:""}</td>
+
+                        <td>${escapeHTML(p.category)}</td>
+
+                        <td>
+
+                            <button class="small-btn edit-btn"
+
+                            onclick="productForm(${p.id})">
+
+                            EDIT
+
+                            </button>
+
+                            <button class="small-btn delete-btn"
+
+                            onclick="deleteProduct(${p.id})">
+
+                            DELETE
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                `).join("")}
+
+            </tbody>
+
+        </table>
+
+    `;
+
+}
+
+function productForm(id){
+
+    const p=products.find(x=>x.id===id)||{
+
+        name:"",
+
+        category:"Tops",
+
+        stock:"",
+
+        sizes:["S","M","L"],
+
+        colors:["Black","White"],
+
+        badge:"",
+
+        description:"",
+
+        image:""
+
+    };
+
+    openModal(`
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+
+                <h2>${id?"Edit Product":"New Product"}</h2>
+
+                <button class="close-btn" onclick="closeModal()">×</button>
+
+            </div>
+
+            <form id="productForm">
+
+                <div class="form-group">
+
+                    <label>PRODUCT NAME</label>
+
+                    <input id="pName" required
+
+                    value="${escapeHTML(p.name)}">
+
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>CATEGORY</label>
+                        <input id="pCategory" required value="${escapeHTML(p.category)}" placeholder="Dresses, Tops, Bags...">
+                    </div>
+                    <div class="form-group">
+                        <label>STOCK</label>
+                        <input id="pStock" type="number" required value="${p.stock}">
+                    </div>
+                </div>
+
+                
+
+                <div class="form-group">
+
+                    <label>SIZES (COMMA SEPARATED)</label>
+
+                    <input id="pSizes"
+
+                    value="${escapeHTML((p.sizes||[]).join(","))}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>COLORS (COMMA SEPARATED)</label>
+
+                    <input id="pColors"
+
+                    value="${escapeHTML((p.colors||[]).join(","))}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>BADGE</label>
+
+                    <input id="pBadge"
+
+                    value="${escapeHTML(p.badge||"")}"
+
+                    placeholder="NEW / SALE / BESTSELLER">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>DESCRIPTION</label>
+
+                    <textarea id="pDescription">${escapeHTML(p.description)}</textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>PRODUCT IMAGE</label>
+
+                    <input id="pImageFile" type="file"
+
+                    accept="image/*">
+
+                </div>
+
+                <img id="imagePreview"
+
+                src="${p.image||""}"
+
+                style="max-width:180px;max-height:200px;margin-bottom:15px;${p.image?'':'display:none'}">
+                <button type="button" id="removeImageBtn" class="btn btn-outline" style="margin:0 0 15px;width:100%;${p.image?'':'display:none'}">REMOVE CURRENT IMAGE</button>
+                <p style="font-size:11px;color:#777;margin-bottom:15px">Choose a new image to replace it. Images over 2MB are not accepted.</p>
+
+                <button class="btn" style="width:100%">
+
+                    SAVE PRODUCT
+
+                </button>
+
+            </form>
+
+        </div>
+
+    `);
+
+    let imageData=p.image||"";
+    document.getElementById("removeImageBtn").onclick=function(){
+        imageData="";
+        document.getElementById("imagePreview").src="";
+        document.getElementById("imagePreview").style.display="none";
+        document.getElementById("removeImageBtn").style.display="none";
+        document.getElementById("pImageFile").value="";
+        toast("Image removed. Save product to apply.");
+    };
+
+    document.getElementById("pImageFile").onchange=function(e){
+
+        const file=e.target.files[0];
+
+        if(!file)return;
+
+        if(file.size>2*1024*1024){
+
+            toast("Please use an image under 2MB.");
+
+            this.value="";
+
+            return;
+
+        }
+
+        const reader=new FileReader();
+
+        reader.onload=function(){
+
+            imageData=reader.result;
+
+            const preview=document.getElementById("imagePreview");
+
+            preview.src=imageData;
+
+            preview.style.display="block";
+            document.getElementById("removeImageBtn").style.display="block";
+
+        };
+
+        reader.readAsDataURL(file);
+
+    };
+
+    document.getElementById("productForm").onsubmit=function(e){
+
+        e.preventDefault();
+
+        const data={
+
+            id:id||Date.now(),
+
+            name:document.getElementById("pName").value.trim(),
+
+            category:document.getElementById("pCategory").value.trim(),
+
+            stock:Number(document.getElementById("pStock").value),
+
+            sizes:document.getElementById("pSizes").value.split(",").map(x=>x.trim()).filter(Boolean),
+
+            colors:document.getElementById("pColors").value.split(",").map(x=>x.trim()).filter(Boolean),
+
+            badge:document.getElementById("pBadge").value.trim(),
+
+            description:document.getElementById("pDescription").value.trim(),
+
+            image:imageData
+
+        };
+
+        if(id){
+
+            products=products.map(x=>x.id===id?data:x);
+
+        }else{
+
+            products.unshift(data);
+
+        }
+
+        saveAll();
+
+        closeModal();
+
+        refreshAdmin();
+
+        toast("Product saved successfully!");
+
+    };
+
+}
+
+function deleteProduct(id){
+
+    if(!confirm("Delete this product?"))return;
+
+    products=products.filter(x=>x.id!==id);
+
+    cart=cart.filter(x=>x.id!==id);
+
+    saveAll();
+
+    refreshAdmin();
+
+    toast("Product deleted.");
+
+}
+
+/* =====================================
+   ADMIN ORDERS
+===================================== */
+
+function renderAdminOrders(){
+ const c=document.getElementById("orderTable");if(!c)return;if(!orders.length){c.innerHTML=`<div class="empty">No orders recorded on this device yet.</div>`;return;}
+ c.innerHTML=`<div class="form-group"><label>SEARCH</label><input id="orderSearch" placeholder="Order ID, customer, phone, product, size…" oninput="filterAdminOrders(this.value)"></div><div class="form-group"><label>FILTER BY STATUS</label><select id="orderStatusFilter" onchange="filterAdminOrders(document.getElementById('orderSearch').value)"><option value="">All orders</option>${["Pending","Confirmed","Processing","Ready for delivery","Shipped","Completed","Cancelled"].map(x=>`<option>${x}</option>`).join("")}</select></div><div style="overflow-x:auto"><table><thead><tr><th>Order & Date</th><th>Customer</th><th>Products / Variants</th><th>Payment</th><th>Status</th><th>Details</th></tr></thead><tbody id="ordersTableBody">${orders.map(o=>`<tr data-status="${escapeHTML(o.status||'Pending')}" data-search="${escapeHTML([o.id,o.customer,o.phone,o.address,o.payment,...(o.items||[]).flatMap(i=>[i.name,i.size,i.color])].join(' ').toLowerCase())}"><td><b>${escapeHTML(o.id)}</b><br><small>${escapeHTML(o.date||'Date unavailable')}</small></td><td><b>${escapeHTML(o.customer||'Customer')}</b><br><a href="tel:${escapeHTML(o.phone||'')}">${escapeHTML(o.phone||'No phone')}</a></td><td>${(o.items||[]).map(i=>`<div class="order-item-line"><div><b>${escapeHTML(i.name||'Item')}</b><br><small>Size: ${escapeHTML(i.size||'N/A')} · Color: ${escapeHTML(i.color||'N/A')}</small></div><b>× ${Number(i.qty)||1}</b></div>`).join('')||'Item details missing'}</td><td>${escapeHTML(o.payment||'Not specified')}</td><td><select class="status-select" onchange="changeOrderStatus('${String(o.id).replace(/'/g,"\'")}',this.value)">${["Pending","Confirmed","Processing","Ready for delivery","Shipped","Completed","Cancelled"].map(st=>`<option ${o.status===st?'selected':''}>${st}</option>`).join('')}</select></td><td><button class="small-btn edit-btn" onclick="viewOrder('${String(o.id).replace(/'/g,"\'")}')">VIEW</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function filterAdminOrders(q){const query=(q||'').toLowerCase(),status=document.getElementById('orderStatusFilter')?.value||'';document.querySelectorAll('#ordersTableBody tr').forEach(row=>row.style.display=(row.dataset.search.includes(query)&&(!status||row.dataset.status===status))?'':'none');}
+function exportOrdersCSV(){if(!orders.length){toast('No orders to export.');return;}const rows=[['Order ID','Date','Customer','Phone','Address','Payment','Status','Product','Size','Color','Quantity','Customer Notes']];orders.forEach(o=>(o.items||[]).forEach(i=>rows.push([o.id,o.date,o.customer,o.phone,o.address,o.payment,o.status,i.name,i.size,i.color,i.qty,o.notes])));const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='collection-by-mo-orders.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+
+function filterAdminOrders(query){
+ const q=(query||'').toLowerCase();
+ document.querySelectorAll('#ordersTableBody tr').forEach(row=>{row.style.display=row.dataset.search.includes(q)?'':'none';});
+}
+
+function changeOrderStatus(id,status){
+
+    const o=orders.find(x=>x.id===id);
+
+    if(o){
+
+        o.status=status;
+
+        saveAll();
+
+        refreshAdmin();
+
+        toast("Order status updated.");
+
+    }
+
+}
+
+function viewOrder(id){
+ const o=orders.find(x=>String(x.id)===String(id));if(!o)return;const text=makeOrderText(o);const wa=(o.phone||'').replace(/[^0-9]/g,'');const items=(o.items||[]).map(i=>`<div class="order-item-line"><div><strong>${escapeHTML(i.name||'Item')}</strong><br><small>Size: ${escapeHTML(i.size||'Not selected')} · Color: ${escapeHTML(i.color||'Not selected')}</small></div><strong>Qty ${Number(i.qty)||1}</strong></div>`).join('')||'<p>Product details unavailable for this order.</p>';
+ openModal(`<div class="modal-box"><div class="modal-header"><h2>Order Details</h2><button class="close-btn" onclick="closeModal()">×</button></div><div class="admin-panel" style="padding:15px"><b>Order ID</b><br>${escapeHTML(o.id)}<br><small>${escapeHTML(o.date||'Date unavailable')}</small></div><div style="line-height:1.8;margin:15px 0"><b>Customer:</b> ${escapeHTML(o.customer||'')}<br><b>Phone:</b> ${escapeHTML(o.phone||'')}<br><b>Address:</b> ${escapeHTML(o.address||'')}<br><b>Payment:</b> ${escapeHTML(o.payment||'')}<br><b>Status:</b> ${escapeHTML(o.status||'Pending')}<br><b>Notes:</b> ${escapeHTML(o.notes||'None')}</div><h3>Ordered Items (${(o.items||[]).reduce((n,i)=>n+(Number(i.qty)||1),0)} total)</h3>${items}<div class="form-group" style="margin-top:16px"><label>UPDATE ORDER STATUS</label><select onchange="changeOrderStatus('${String(o.id).replace(/'/g,"\'")}',this.value);viewOrder('${String(o.id).replace(/'/g,"\'")}')">${["Pending","Confirmed","Processing","Ready for delivery","Shipped","Completed","Cancelled"].map(st=>`<option ${o.status===st?'selected':''}>${st}</option>`).join('')}</select></div><div class="order-actions" style="margin-top:15px"><button class="btn" onclick="copyOrder(${JSON.stringify(text).replace(/"/g,'&quot;')})">COPY ORDER</button>${wa?`<button class="btn btn-outline" onclick="window.open('https://wa.me/${wa}','_blank')">WHATSAPP CUSTOMER</button>`:''}<button class="btn btn-outline" onclick="printOrder('${String(o.id).replace(/'/g,"\'")}')">PRINT</button><button class="small-btn delete-btn" onclick="deleteOrder('${String(o.id).replace(/'/g,"\'")}')">DELETE ORDER</button></div></div>`);
+}
+function printOrder(id){const o=orders.find(x=>String(x.id)===String(id));if(!o)return;const content=`<h1>COLLECTION BY MO</h1><h2>Order ${escapeHTML(o.id)}</h2><p>${escapeHTML(o.date||'')}<br>Customer: ${escapeHTML(o.customer||'')}<br>Phone: ${escapeHTML(o.phone||'')}<br>Address: ${escapeHTML(o.address||'')}<br>Payment: ${escapeHTML(o.payment||'')}<br>Status: ${escapeHTML(o.status||'Pending')}</p><h3>Items</h3>${(o.items||[]).map(i=>`<p>${escapeHTML(i.name)} | ${escapeHTML(i.size||'')} | ${escapeHTML(i.color||'')} | Qty ${Number(i.qty)||1}</p>`).join('')}<p>Notes: ${escapeHTML(o.notes||'')}</p>`;const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print this order.');return;}w.document.write(`<html><head><title>Order ${escapeHTML(o.id)}</title></head><body>${content}</body></html>`);w.document.close();w.print();}
+function deleteOrder(id){if(!confirm('Delete this order permanently from this browser?'))return;orders=orders.filter(o=>String(o.id)!==String(id));saveAll();closeModal();refreshAdmin();toast('Order removed.');}
+
+
+function renderRecentOrders(){
+    const c=document.getElementById("recentOrders");if(!c)return;
+    c.innerHTML=orders.slice(0,5).map(o=>`<div style="padding:12px;border-bottom:1px solid #eee;font-size:13px"><b>${escapeHTML(o.id)}</b> · ${escapeHTML(o.customer||'')}<div style="margin:5px 0;color:#555">${(o.items||[]).map(i=>`${escapeHTML(i.name||'Item')} × ${Number(i.qty)||1} (${escapeHTML(i.size||'N/A')}, ${escapeHTML(i.color||'N/A')})`).join('<br>')||'Item details unavailable'}</div><small>${escapeHTML(o.payment||'')} · ${escapeHTML(o.status||'Pending')}</small><button class="small-btn edit-btn" style="margin-left:8px" onclick="viewOrder('${String(o.id).replace(/'/g,"\\'")}')">VIEW</button></div>`).join('')||"No orders recorded on this device yet.";
+}
+
+function renderPaymentSettings(){
+
+    const c=document.getElementById("paymentSettings");
+
+    if(!c)return;
+
+    c.innerHTML=settings.payments.map(method=>`
+
+        <div style="border:1px solid #eee;padding:15px;margin-bottom:15px">
+
+            <h3 style="margin-bottom:10px">
+
+            ${escapeHTML(method)}
+
+            </h3>
+
+            <div class="form-group">
+
+                <label>PAYMENT ACCOUNT / INSTRUCTIONS</label>
+
+                <textarea id="pay_${method.replace(/\W/g,'')}"
+
+                placeholder="Account name, phone number, payment instructions...">${escapeHTML(settings.paymentDetails?.[method]||"")}</textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>QR IMAGE</label>
+
+                <input type="file"
+
+                accept="image/*"
+
+                onchange="uploadPaymentQR('${escapeHTML(method)}',this)">
+
+            </div>
+
+            ${settings.paymentQR?.[method]?`
+
+                <img src="${settings.paymentQR[method]}"
+
+                style="width:130px;max-width:100%;height:auto;object-fit:contain">
+
+            `:""}
+
+        </div>
+
+    `).join("")+`
+
+        <button class="btn"
+
+        onclick="savePaymentSettings()">
+
+        SAVE PAYMENT SETTINGS
+
+        </button>
+
+    `;
+
+}
+
+function uploadPaymentQR(method,input){
+
+    const file=input.files[0];
+
+    if(!file)return;
+
+    if(file.size>2*1024*1024){
+
+        toast("QR image must be under 2MB.");
+
+        return;
+
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=function(){
+
+        settings.paymentQR[method]=reader.result;
+
+        saveAll();
+
+        renderPaymentSettings();
+
+        toast("QR uploaded.");
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+function savePaymentSettings(){
+
+    settings.paymentDetails=settings.paymentDetails||{};
+
+    settings.payments.forEach(method=>{
+
+        const id="pay_"+method.replace(/\W/g,'');
+
+        const el=document.getElementById(id);
+
+        if(el){
+
+            settings.paymentDetails[method]=el.value;
+
+        }
+
+    });
+
+    saveAll();
+
+    toast("Payment settings saved.");
+
+}
+
+/* =====================================
+   SAVE STORE SETTINGS
+===================================== */
+
+document.addEventListener("submit",function(e){
+
+    if(e.target.id!=="settingsForm")return;
+
+    e.preventDefault();
+
+    settings.phone=document.getElementById("settingPhone").value;
+
+    settings.messenger=document.getElementById("settingMessenger").value;
+
+    settings.currency=document.getElementById("settingCurrency").value;
+
+    settings.announcement=document.getElementById("settingAnnouncement").value;
+
+    settings.payments=document.getElementById("settingPayments").value
+
+    .split("\n")
+
+    .map(x=>x.trim())
+
+    .filter(Boolean);
+
+    saveAll();
+
+    refreshAdmin();
+
+    toast("Settings saved!");
+
+});
+
+/* =====================================
+   BACKUP
+===================================== */
+
+function exportBackup(){
+
+    const backup={
+
+        products,
+
+        orders,
+
+        settings,
+
+        cart,
+
+        date:new Date().toISOString()
+
+    };
+
+    const blob=new Blob(
+
+        [JSON.stringify(backup,null,2)],
+
+        {type:"application/json"}
+
+    );
+
+    const a=document.createElement("a");
+
+    a.href=URL.createObjectURL(blob);
+
+    a.download="collection-by-mo-backup.json";
+
+    a.click();
+
+    URL.revokeObjectURL(a.href);
+
+}
+
+function importBackup(event){
+
+    const file=event.target.files[0];
+
+    if(!file)return;
+
+    const reader=new FileReader();
+
+    reader.onload=function(){
+
+        try{
+
+            const backup=JSON.parse(reader.result);
+
+            if(!confirm("Import this backup? Current data will be replaced."))return;
+
+            products=backup.products||[];
+
+            orders=backup.orders||[];
+
+            settings=backup.settings||settings;
+
+            cart=backup.cart||[];
+
+            saveAll();
+
+            refreshAdmin();
+
+            toast("Backup restored.");
+
+        }catch(e){
+
+            toast("Invalid backup file.");
+
+        }
+
+    };
+
+    reader.readAsText(file);
+
+}
+
+/* =====================================
+   STARTUP
+===================================== */
+
+if(!isAdminMode){
+
+    renderCategories();
+
+    renderProducts();
+
+    normalizeCartAgainstProducts();
+
+    renderCartCount();
+
+    renderSettings();
+
+}
+
+if(isAdminMode&&sessionStorage.getItem("mo_admin_logged")==="true"){
+
+    renderAdminDashboard();
+
+}
+
+</script>
+
+</body>
+</html>
