@@ -1577,7 +1577,8 @@ async function moLoadStorefrontCloud(showMessage=false){
     if(!window.__moStoreRealtimeChannel){
       window.__moStoreRealtimeChannel=moCloud.channel('mo-storefront-live-inventory')
         .on('postgres_changes',{event:'*',schema:'public',table:'mo_products'},()=>moLoadStorefrontCloud(false))
-        .subscribe((state,error)=>{if(state==='CHANNEL_ERROR'||state==='TIMED_OUT')console.warn('Storefront live inventory sync:',state,error||'');});
+        .on('postgres_changes',{event:'*',schema:'public',table:'mo_settings'},()=>moLoadStorefrontCloud(false))
+        .subscribe((state,error)=>{if(state==='CHANNEL_ERROR'||state==='TIMED_OUT')console.warn('Storefront live inventory/settings sync:',state,error||'');});
     }
     return true;
   }catch(err){
@@ -1772,14 +1773,39 @@ const MO_SIZE_GUIDE_ROWS = {
   "Skort": {headers:["Size","Waist","Hip","Length"],rows:[["M","28″","38″","17.5″"],["L","30″","40″","17.5″"],["XL","32″","42″","18.5″"],["2XL","34″","44″","19″"]],note:"All measurements are in inches."},
   "Mochi Set": {headers:["Fit","Bust","Waist","Hip","Length","Suggested size"],rows:[["Free","32–38″","26–32″","34–42″","39″","M / L"],["Over","38–42″","32–36″","38–44″","40″","XL / 2XL"]],note:"The chart uses the fit labels and suggested sizes shown in the original product image."}
 };
+// Prefer the guides published by Admin in the shared mo_settings row.
+// The embedded charts remain a fallback while the cloud connection is loading
+// or if no Admin-managed guides have been published yet.
+function moCustomerSizeGuideList(){
+  const shared=Array.isArray(settings?.sizeGuides)
+    ? settings.sizeGuides.filter(g=>g&&String(g.name||'').trim()&&Array.isArray(g.headers)&&Array.isArray(g.rows))
+    : [];
+  if(shared.length)return shared;
+  return Object.keys(MO_SIZE_GUIDE_ROWS).map(name=>({
+    name,
+    image:MO_SIZE_GUIDES[name]||'',
+    ...MO_SIZE_GUIDE_ROWS[name]
+  }));
+}
 function renderSizeGuide(name){
-  const guide=MO_SIZE_GUIDE_ROWS[name];if(!guide)return;
+  const guide=moCustomerSizeGuideList().find(g=>String(g.name)===String(name));
+  if(!guide)return;
   const root=document.getElementById('sizeGuideContent');if(!root)return;
-  root.innerHTML=`<div class="size-guide-image-wrap"><img class="size-guide-image" src="${MO_SIZE_GUIDES[name]}" alt="${name} original size chart" loading="lazy"></div><div class="size-guide-data"><h3>${name}</h3><p class="guide-unit">SIZE MEASUREMENTS · INCHES</p><div class="size-guide-table-wrap"><table class="size-guide-table"><thead><tr>${guide.headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${guide.rows.map(row=>`<tr>${row.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="size-guide-note">${guide.note}</p><div class="size-guide-extra"><strong>Need help choosing?</strong><br>Compare your measurements with the chart, and contact Collection by MO if you are between sizes or need assistance.</div></div>`;
+  const safeName=escapeHTML(guide.name||'Size Guide');
+  const image=guide.image?`<div class="size-guide-image-wrap"><img class="size-guide-image" src="${escapeHTML(guide.image)}" alt="${safeName} size chart" loading="lazy"></div>`:'<div class="size-guide-image-wrap" style="padding:28px;text-align:center;color:#788078">📏 Measurement chart</div>';
+  const headers=(guide.headers||[]).map(h=>`<th>${escapeHTML(h)}</th>`).join('');
+  const rows=(guide.rows||[]).map(row=>`<tr>${(Array.isArray(row)?row:[]).map(cell=>`<td>${escapeHTML(cell)}</td>`).join('')}</tr>`).join('');
+  root.innerHTML=`${image}<div class="size-guide-data"><h3>${safeName}</h3><p class="guide-unit">SIZE MEASUREMENTS</p><div class="size-guide-table-wrap"><table class="size-guide-table"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div><p class="size-guide-note">${escapeHTML(guide.note||'')}</p><div class="size-guide-extra"><strong>Need help choosing?</strong><br>Compare your measurements with the chart, and contact Collection by MO if you are between sizes or need assistance.</div></div>`;
 }
 function openSizeGuide(selected){
-  const names=Object.keys(MO_SIZE_GUIDE_ROWS);const initial=names.includes(selected)?selected:names[0];
-  openModal(`<section class="modal-box size-guide-modal" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle"><div class="modal-header"><div><span style="font-size:9px;letter-spacing:.16em;color:#829080">COLLECTION BY MO</span><h2 id="sizeGuideTitle">Size Guide</h2></div><button class="close-btn" onclick="closeModal()" aria-label="Close size guide">×</button></div><p class="size-guide-intro">Find the measurements for your favourite piece before placing your order.</p><div class="size-guide-controls"><label for="sizeGuideSelect">CHOOSE A PIECE</label><select id="sizeGuideSelect" onchange="renderSizeGuide(this.value)">${names.map(n=>`<option value="${n}" ${n===initial?'selected':''}>${n}</option>`).join('')}</select></div><div id="sizeGuideContent" class="size-guide-content"></div></section>`);
+  const guides=moCustomerSizeGuideList();
+  const names=guides.map(g=>String(g.name));
+  if(!names.length){
+    openModal('<section class="modal-box size-guide-modal"><div class="modal-header"><h2>Size Guide</h2><button class="close-btn" onclick="closeModal()" aria-label="Close size guide">×</button></div><p class="empty">Size guides are being prepared. Please check back soon.</p></section>');
+    return;
+  }
+  const initial=names.includes(selected)?selected:names[0];
+  openModal(`<section class="modal-box size-guide-modal" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle"><div class="modal-header"><div><span style="font-size:9px;letter-spacing:.16em;color:#829080">COLLECTION BY MO</span><h2 id="sizeGuideTitle">Size Guide</h2></div><button class="close-btn" onclick="closeModal()" aria-label="Close size guide">×</button></div><p class="size-guide-intro">Find the measurements for your favourite piece before placing your order.</p><div class="size-guide-controls"><label for="sizeGuideSelect">CHOOSE A PIECE</label><select id="sizeGuideSelect" onchange="renderSizeGuide(this.value)">${names.map(n=>`<option value="${escapeHTML(n)}" ${n===initial?'selected':''}>${escapeHTML(n)}</option>`).join('')}</select></div><div id="sizeGuideContent" class="size-guide-content"></div></section>`);
   renderSizeGuide(initial);
 }
 
