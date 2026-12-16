@@ -1162,6 +1162,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .size-guide-extra{margin-top:18px;padding:14px;border-radius:12px;background:#f4f1e9;color:#4e5d4e;font-size:12px;line-height:1.7}
 @media(max-width:680px){.size-guide-content{grid-template-columns:1fr;gap:15px}.size-guide-image{max-height:none}.size-guide-data h3{font-size:21px}.size-guide-controls{align-items:stretch}.size-guide-controls select{max-width:none;width:100%}.size-guide-modal{max-height:92dvh!important;overflow:auto!important}.size-guide-table{font-size:12px}.size-guide-table th,.size-guide-table td{padding:10px 7px}}
 
+
+/* COLLECTION BY MO · seasonal moments */
+#moSeasonalLayer{position:fixed;inset:0;z-index:8500;pointer-events:none;overflow:hidden;display:none}
+#moSeasonalLayer.mo-season-active{display:block}
+#moSeasonalLayer::before{content:"";position:fixed;inset:0 0 auto;height:4px;z-index:1;opacity:.9}
+#moSeasonalLayer::after{content:"";position:fixed;inset:0;z-index:0;opacity:.28;pointer-events:none}
+#moSeasonalLayer.mo-christmas::before{background:linear-gradient(90deg,#174b35,#d7bd78,#a52f36,#174b35)}
+#moSeasonalLayer.mo-newyear::before{background:linear-gradient(90deg,#8e6c2c,#f8e4a6,#8e6c2c)}
+#moSeasonalLayer.mo-thingyan::before{background:linear-gradient(90deg,#55bfd2,#e5fbff,#55bfd2)}
+#moSeasonalLayer.mo-christmas::after{background:radial-gradient(ellipse at 8% 0%,rgba(32,105,67,.16),transparent 42%),radial-gradient(ellipse at 92% 0%,rgba(190,48,54,.12),transparent 38%)}
+#moSeasonalLayer.mo-newyear::after{background:radial-gradient(ellipse at 50% 0%,rgba(220,174,75,.18),transparent 48%)}
+#moSeasonalLayer.mo-thingyan::after{background:radial-gradient(ellipse at 10% 0%,rgba(73,190,214,.18),transparent 42%),radial-gradient(ellipse at 90% 0%,rgba(124,216,228,.16),transparent 42%)}
+#moSeasonalBanner{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:8501;pointer-events:auto;width:min(92vw,620px);padding:13px 44px 13px 18px;border:1px solid rgba(255,255,255,.35);border-radius:15px;text-align:center;box-shadow:0 12px 35px rgba(0,0,0,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 12px/1.55 'DM Sans',sans-serif;letter-spacing:.04em;animation:moSeasonIn .55s ease both}
+#moSeasonalBanner strong{display:block;font:600 20px/1.2 'Playfair Display',serif;margin-bottom:3px}
+#moSeasonalClose{position:absolute;right:9px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:inherit;font-size:18px;cursor:pointer;pointer-events:auto}
+.mo-season-particle{position:absolute;top:-35px;left:var(--x);font-size:var(--size);opacity:var(--opacity);animation:moSeasonFall var(--duration) linear var(--delay) infinite;will-change:transform}
+#moSeasonalLayer.mo-christmas #moSeasonalBanner{background:rgba(19,58,42,.94);color:#fff8e8;border-color:#c9ad70}
+#moSeasonalLayer.mo-newyear #moSeasonalBanner{background:rgba(28,36,31,.94);color:#fff1c8;border-color:#d5b66e}
+#moSeasonalLayer.mo-thingyan #moSeasonalBanner{background:rgba(226,247,250,.94);color:#14516a;border-color:#83c9d8}
+@keyframes moSeasonFall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+@keyframes moSeasonIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:600px){#moSeasonalBanner{top:76px;width:calc(100vw - 24px);padding:11px 38px 11px 12px}#moSeasonalBanner strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.mo-season-particle{display:none!important}#moSeasonalBanner{animation:none!important}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1189,6 +1213,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <div class="loader">
     <h1>COLLECTION BY MO</h1>
+</div>
+
+
+<div id="moSeasonalLayer" aria-hidden="true"></div>
+<div id="moSeasonalBanner" role="status" aria-live="polite" hidden>
+  <button id="moSeasonalClose" type="button" aria-label="Close seasonal greeting">×</button>
+  <strong id="moSeasonalTitle"></strong>
+  <span id="moSeasonalMessage"></span>
 </div>
 
 <div id="storefront">
@@ -1350,6 +1382,88 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div id="modalRoot"></div>
 
 <script>
+
+
+/* =====================================
+   MO SEASONAL MOMENTS
+   Dates use the visitor's local calendar.
+   Update the festival date ranges below when
+   Myanmar's official lunar-calendar dates change.
+===================================== */
+(function initMOSeasonalMoments(){
+    const layer = document.getElementById("moSeasonalLayer");
+    const banner = document.getElementById("moSeasonalBanner");
+    if(!layer || !banner) return;
+
+    const seasonalEvents = [
+        {
+            id:"christmas", start:[12,16], end:[12,26],
+            title:"Merry Christmas",
+            message:"Welcome to Collection By MO! Wishing you a Christmas filled with warmth, joy and beautiful moments.",
+            particles:["❄","✦","❅"], className:"mo-christmas"
+        },
+        {
+            id:"newyear", start:[12,30], end:[1,2],
+            title:"Happy New Year!",
+            message:"Welcome to Collection By MO! A fresh year, a fresh chapter. Wishing you happiness and success in the year ahead.",
+            particles:["✦","✧","✨","•"], className:"mo-newyear"
+        },
+        {
+            id:"thingyan", start:[4,13], end:[4,16],
+            title:"ပျော်ရွှင်စရာ သင်္ကြန်နှစ်သစ်ကူးပါ",
+            message:"Collection By MO မှ ကြိုဆိုပါတယ်။ Wishing you a joyful Myanmar New Year filled with peace and happiness.",
+            particles:["💧","✿","❀","✦"], className:"mo-thingyan"
+        }
+    ];
+
+    const today = new Date();
+    const month = today.getMonth()+1;
+    const day = today.getDate();
+
+    function isInRange(event){
+        const [sm,sd] = event.start;
+        const [em,ed] = event.end;
+        const current = month*100+day;
+        const start = sm*100+sd;
+        const end = em*100+ed;
+        return start <= end ? current >= start && current <= end : current >= start || current <= end;
+    }
+
+    const activeEvent = seasonalEvents.find(isInRange);
+    if(!activeEvent) return;
+
+    layer.classList.add("mo-season-active", activeEvent.className);
+    layer.setAttribute("aria-hidden","false");
+    document.getElementById("moSeasonalTitle").textContent = activeEvent.title;
+    document.getElementById("moSeasonalMessage").textContent = activeEvent.message;
+    banner.hidden = false;
+
+    const close = document.getElementById("moSeasonalClose");
+    close.addEventListener("click", function(){
+        // Close only the welcome message. Seasonal decorations keep running.
+        banner.hidden = true;
+    });
+    document.addEventListener("keydown", function(event){
+        if(event.key === "Escape" && !banner.hidden) banner.hidden = true;
+    });
+
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const particleCount = activeEvent.id === "thingyan" ? 16 : 24;
+    for(let i=0;i<particleCount;i++){
+        const particle = document.createElement("span");
+        particle.className = "mo-season-particle";
+        particle.textContent = activeEvent.particles[i % activeEvent.particles.length];
+        particle.style.setProperty("--x", (Math.random()*100)+"%");
+        particle.style.setProperty("--size", (10+Math.random()*13)+"px");
+        particle.style.setProperty("--opacity", (.35+Math.random()*.5).toFixed(2));
+        particle.style.setProperty("--duration", (8+Math.random()*10)+"s");
+        particle.style.setProperty("--delay", (-Math.random()*16)+"s");
+        particle.style.setProperty("--drift", ((Math.random()-.5)*150)+"px");
+        layer.appendChild(particle);
+    }
+})();
+
 
 /* =====================================
    DOMAIN DETECTION
