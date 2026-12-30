@@ -1583,7 +1583,12 @@ function chooseDevice(type){
 function changeDeviceLayout(){syncDeviceChooser();document.getElementById('deviceChooser')?.classList.remove('hidden');}
 function continueWithDeviceView(){if(moSelectedDeviceView)document.getElementById('deviceChooser')?.classList.add('hidden');}
 function closeDeviceChooser(){if(moSelectedDeviceView)document.getElementById('deviceChooser')?.classList.add('hidden');}
-(function restoreDeviceLayout(){const saved=localStorage.getItem('mo_device_layout');if(['phone','tablet','laptop'].includes(saved))chooseDevice(saved);else syncDeviceChooser();})();
+(function restoreDeviceLayout(){
+  let saved='';
+  try{saved=localStorage.getItem('mo_device_layout')||'';}catch(e){}
+  const detected=saved||((window.matchMedia&&window.matchMedia('(max-width: 600px)').matches)?'phone':((window.matchMedia&&window.matchMedia('(max-width: 1024px)').matches)?'tablet':'laptop'));
+  chooseDevice(['phone','tablet','laptop'].includes(detected)?detected:'laptop');
+})();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moSelectedDeviceView)closeDeviceChooser();});
 
 /* SHARED STORE DATA: products and KBZPay QR are read from the admin-managed Supabase project. */
@@ -2276,15 +2281,22 @@ async function checkout(){
     if(!cart.length){toast('Your bag is empty.');renderCart();return;}
     const proceed=document.getElementById('proceedCheckoutBtn');
     if(proceed){proceed.disabled=true;proceed.textContent='CHECKING AVAILABILITY…';}
-    // Refresh the shared catalog, then reconcile old cart IDs before validating stock.
-    let cloudLoaded=false;
-    try{cloudLoaded=await moLoadStorefrontCloud(true);}catch(err){console.error('Checkout catalog refresh failed:',err);}
+    // Reuse the catalogue already loaded for the storefront to open checkout quickly.
+    // A fresh live-stock check still runs when the customer submits the order.
+    if(!moStoreCloudReady){
+        let cloudLoaded=false;
+        try{cloudLoaded=await moLoadStorefrontCloud(true);}catch(err){console.error('Checkout catalogue load failed:',err);}
+        if(!cloudLoaded){
+            if(proceed){proceed.disabled=false;proceed.textContent='PROCEED TO CHECKOUT';}
+            toast('The live store could not be reached. Please check your connection and try again.');
+            return;
+        }
+    }
     normalizeCartAgainstProducts();
-    if(!cart.length){toast('Some items were removed because they are no longer available.');renderCart();return;}
-    if(!cloudLoaded){
+    if(!cart.length){
         if(proceed){proceed.disabled=false;proceed.textContent='PROCEED TO CHECKOUT';}
-        toast('The live store could not be reached. Please check your connection and try again.');
-        return;
+        toast('Some items were removed because they are no longer available.');
+        renderCart();return;
     }
 
     const unavailable=[];
@@ -2298,6 +2310,7 @@ async function checkout(){
         }
     }
     if(unavailable.length){
+        if(proceed){proceed.disabled=false;proceed.textContent='PROCEED TO CHECKOUT';}
         toast(unavailable.slice(0,2).join(" · "));
         openCart();
         return;
@@ -2348,9 +2361,19 @@ async function checkout(){
                 </div>
 
                 <div class="form-group">
+                    <label>DELIVERY CITY / AREA</label>
+                    <select id="deliveryArea" required onchange="updateCheckoutPaymentOptions()">
+                        <option value="">Choose your delivery area</option>
+                        <option value="Yangon">Yangon</option>
+                        <option value="Outside Yangon">Outside Yangon</option>
+                    </select>
+                    <small style="display:block;margin-top:6px;color:#7b847d;font-size:11px">Cash on Delivery is available only for Yangon deliveries.</small>
+                </div>
+                <div class="form-group">
                     <label>PAYMENT METHOD</label>
-                    <div style="padding:13px 15px;border:1px solid #ead8d5;border-radius:12px;background:#fffdfb;font-weight:700;color:#173f32">KBZPay only</div>
-                    <input id="paymentMethod" type="hidden" value="KBZPay">
+                    <select id="paymentMethod" required onchange="showPaymentInfo()">
+                        <option value="KBZPay">KBZPay</option>
+                    </select>
                 </div>
 
                 <div id="paymentInstructions"></div>
@@ -2366,7 +2389,7 @@ async function checkout(){
                 </div>
 <button class="btn checkout-btn" type="submit">
 
-                    SUBMIT ORDER & RECEIPT
+                    CONTINUE TO PLACE ORDER
 
                 </button>
 
@@ -2376,8 +2399,7 @@ async function checkout(){
 
     `);
 
-    document.getElementById("paymentMethod").addEventListener("change",showPaymentInfo);
-
+    updateCheckoutPaymentOptions();
     showPaymentInfo();
 
     document.getElementById("checkoutForm").onsubmit=function(e){
@@ -2390,10 +2412,32 @@ async function checkout(){
 
 }
 
+function updateCheckoutPaymentOptions(){
+    const area=document.getElementById('deliveryArea');
+    const method=document.getElementById('paymentMethod');
+    if(!area||!method)return;
+    const isYangon=area.value==='Yangon';
+    const current=method.value||'KBZPay';
+    method.innerHTML='<option value="KBZPay">KBZPay</option>'+(isYangon?'<option value="COD">Cash on Delivery (Yangon only)</option>':'');
+    method.value=(isYangon&&current==='COD')?'COD':'KBZPay';
+    showPaymentInfo();
+}
+
 function showPaymentInfo(){
+    const panel=document.getElementById("paymentInstructions");
+    const method=document.getElementById("paymentMethod")?.value||'KBZPay';
+    if(!panel)return;
+    if(method==='COD'){
+      panel.innerHTML=`<div class="kpay-panel" style="text-align:left">
+        <div style="font-family:'Playfair Display',serif;font-size:23px;color:#173f32">Cash on Delivery</div>
+        <p class="kpay-step" style="margin-top:9px">Pay in cash when your order is delivered. This option is available for Yangon deliveries only. Please make sure your delivery address and phone number are correct.</p>
+        <div class="kpay-safety"><b>Please note</b><br>Your order will be recorded as Cash on Delivery. No KBZPay payment or receipt upload is needed.</div>
+      </div>`;
+      return;
+    }
     const qr=settings.paymentQR?.KBZPay || MO_KPAY_MERCHANT_QR_FALLBACK;
     const details=settings.paymentDetails?.KBZPay||"";
-    document.getElementById("paymentInstructions").innerHTML=`
+    panel.innerHTML=`
       <div class="kpay-panel">
         <div style="font-family:'Playfair Display',serif;font-size:23px;color:#173f32">Pay securely with KBZPay</div>
         <p class="kpay-step" style="margin:8px auto 12px;max-width:430px">Follow these three steps in your KBZPay app. Check the merchant details and amount before confirming.</p>
@@ -2404,7 +2448,7 @@ function showPaymentInfo(){
         </div>
         ${qr?`<img class="kpay-qr" src="${qr}" alt="Official Collection by MO KBZPay merchant QR"><div class="kpay-merchant">Merchant: Ei Mo Khin · Account ending 0251</div><a class="kpay-action" href="${qr}" download="Collection-by-MO-KBZPay-QR">SAVE QR IMAGE</a>`:`<div style="margin:14px auto;padding:18px;border:1px dashed #c7a86c;border-radius:12px;max-width:300px;background:#fff;color:#8b5d48;font-size:12px">KBZPay QR is temporarily unavailable. Please contact the shop before paying.</div>`}
         ${details?`<p class="kpay-step" style="margin-top:12px">${escapeHTML(details).replace(/\\n/g,"<br>")}</p>`:""}
-        <div class="kpay-safety"><b>Payment safety</b><br>Use a second device to scan this QR, or save the image and open it in KBZPay if your app supports QR image import. Make sure the merchant name and amount match before confirming. Never pay if anything looks incorrect.</div>
+        <div class="kpay-safety"><b>Payment safety</b><br>Check the merchant name and amount before confirming. Never pay if anything looks incorrect.</div>
         <section class="mo-proof-upload" aria-label="Upload KBZPay payment receipt">
           <div class="mo-proof-heading"><span class="mo-proof-icon">↥</span><div><div class="mo-proof-title">Your payment receipt</div><div style="font-size:10px;color:#829083;margin-top:3px">One final step to complete your order</div></div></div>
           <p class="mo-proof-sub">After paying in KBZPay, upload a screenshot or photo of the successful transaction. Our team will review it with your order.</p>
@@ -2416,7 +2460,6 @@ function showPaymentInfo(){
         </section>
       </div>`;
 }
-
 async function placeOrder(){
     const submitButton=document.querySelector('#checkoutForm button[type="submit"]');
     if(submitButton){submitButton.disabled=true;submitButton.textContent="CHECKING LIVE STOCK…";}
@@ -2436,7 +2479,8 @@ async function placeOrder(){
 
     const notes=document.getElementById("customerNotes").value.trim();
 
-    if(!(settings.paymentQR?.KBZPay || MO_KPAY_MERCHANT_QR_FALLBACK)){toast("KBZPay QR is unavailable. Please contact the shop.");if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}return;}
+    if(payment==='KBZPay' && !(settings.paymentQR?.KBZPay || MO_KPAY_MERCHANT_QR_FALLBACK)){toast("KBZPay QR is unavailable. Please contact the shop.");if(submitButton){submitButton.disabled=false;submitButton.textContent="CONTINUE TO PLACE ORDER";}return;}
+    if(payment==='COD' && document.getElementById('deliveryArea')?.value!=='Yangon'){toast("Cash on Delivery is available only for Yangon deliveries.");if(submitButton){submitButton.disabled=false;submitButton.textContent="CONTINUE TO PLACE ORDER";}return;}
 
     if(!name||!phone||!address){
 
@@ -2450,9 +2494,9 @@ async function placeOrder(){
         if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}
         return;
     }
-    if(!moPaymentProofFile){
+    if(payment==='KBZPay'&&!moPaymentProofFile){
         toast("Please upload your successful KBZPay receipt before submitting.");
-        if(submitButton){submitButton.disabled=false;submitButton.textContent="SUBMIT ORDER & RECEIPT";}
+        if(submitButton){submitButton.disabled=false;submitButton.textContent="CONTINUE TO PLACE ORDER";}
         document.getElementById('moPaymentProofInput')?.scrollIntoView({behavior:'smooth',block:'center'});
         return;
     }
@@ -2471,8 +2515,9 @@ async function placeOrder(){
 
         address,
 
-        payment:"KBZPay",
-        paymentStatus:"Pending verification",
+        payment,
+        deliveryArea:document.getElementById('deliveryArea')?.value||'',
+        paymentStatus:payment==='COD'?'Pay on delivery':'Pending verification',
         status:"Pending",
         notes,
 
@@ -2500,15 +2545,17 @@ async function placeOrder(){
     };
 
     let uploadedProofPath=null;
-    let submissionStage='receipt image upload';
+    let submissionStage=payment==='COD'?'order database save':'receipt image upload';
     try{
       if(!navigator.onLine)throw new Error('Your device appears to be offline. Reconnect and try again.');
-      if(submitButton)submitButton.textContent='UPLOADING RECEIPT…';
-      uploadedProofPath=await moUploadPaymentProof(moPaymentProofFile,order.id);
-      order.paymentProofPath=uploadedProofPath;
-      order.paymentProofName=moPaymentProofFile.name;
-      order.paymentProofSubmittedAt=new Date().toISOString();
-      order.paymentProofType=moPaymentProofFile.type||'image';
+      if(payment==='KBZPay'){
+        if(submitButton)submitButton.textContent='UPLOADING RECEIPT…';
+        uploadedProofPath=await moUploadPaymentProof(moPaymentProofFile,order.id);
+        order.paymentProofPath=uploadedProofPath;
+        order.paymentProofName=moPaymentProofFile.name;
+        order.paymentProofSubmittedAt=new Date().toISOString();
+        order.paymentProofType=moPaymentProofFile.type||'image';
+      }
       submissionStage='order database save';
       if(submitButton)submitButton.textContent='SUBMITTING ORDER…';
       const cloudOrder=await moCloud.from('mo_orders').insert({id:String(order.id),phone:String(order.phone),data:order});
@@ -2568,7 +2615,7 @@ function makeOrderText(order){
 
     "Address: "+order.address+"\n"+
 
-    "Payment: KBZPay\n"+
+    "Payment: "+(order.payment||"KBZPay")+"\n"+
     "Amount: "+money(order.total||0)+"\n\n"+
 
     "ITEMS:\n";
