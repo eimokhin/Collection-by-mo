@@ -1422,6 +1422,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     const day = today.getDate();
 
     function isInRange(event){
+        // New Year ends at 12:59 PM Myanmar time on January 2, 2027.
+        // Explicit UTC+06:30 timestamps keep this cutoff correct for customers
+        // browsing from any country or device time zone.
+        if(event.id === "newyear"){
+            const now = Date.now();
+            const startAt = Date.parse("2026-12-30T00:00:00+06:30");
+            const endAt = Date.parse("2027-01-02T13:00:00+06:30");
+            return now >= startAt && now < endAt;
+        }
         const [sm,sd] = event.start;
         const [em,ed] = event.end;
         const current = month*100+day;
@@ -1433,11 +1442,33 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     const activeEvent = seasonalEvents.find(isInRange);
     if(!activeEvent) return;
 
+    // The New Year layer must also disappear for customers who leave the page
+    // open across the cutoff. Use an exclusive 1:00 PM Myanmar-time deadline,
+    // which means the final displayed minute is 12:59 PM (UTC+06:30).
+    let moSeasonExpiryTimer = null;
+    function moRemoveExpiredNewYear(){
+        if(activeEvent.id !== "newyear") return;
+        const cutoff = Date.parse("2027-01-02T13:00:00+06:30");
+        const remaining = cutoff - Date.now();
+        if(remaining > 0){
+            moSeasonExpiryTimer = window.setTimeout(moRemoveExpiredNewYear, Math.min(remaining + 25, 2147483000));
+            return;
+        }
+        if(moSeasonExpiryTimer) window.clearTimeout(moSeasonExpiryTimer);
+        layer.classList.remove("mo-season-active", activeEvent.className);
+        layer.setAttribute("aria-hidden", "true");
+        layer.querySelectorAll(".mo-season-particle").forEach(node=>node.remove());
+        if(banner) banner.hidden = true;
+    }
     layer.classList.add("mo-season-active", activeEvent.className);
     layer.setAttribute("aria-hidden","false");
     document.getElementById("moSeasonalTitle").textContent = activeEvent.title;
     document.getElementById("moSeasonalMessage").textContent = activeEvent.message;
     banner.hidden = false;
+    if(activeEvent.id === "newyear"){
+        moRemoveExpiredNewYear();
+        document.addEventListener("visibilitychange", moRemoveExpiredNewYear);
+    }
 
     const close = document.getElementById("moSeasonalClose");
     close.addEventListener("click", function(){
