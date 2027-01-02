@@ -1692,6 +1692,7 @@ async function moLoadStorefrontCloud(showMessage=false){
     // resolve legacy IDs to the current row ID, and normalize saved quantities.
     normalizeCartAgainstProducts();
     if(sr.data?.data)settings={...settings,...sr.data.data,payments:['KBZPay'],paymentDetails:sr.data.data.paymentDetails||{},paymentQR:sr.data.data.paymentQR||{}};
+    if(settings.lipstickGuide&&Array.isArray(settings.lipstickGuide.shades)){settings.lipstickGuide.shades=Array.from({length:9},(_,i)=>settings.lipstickGuide.shades[i]||{name:'Shade '+(i+1),image:''});}
     else settings={...settings,payments:['KBZPay'],paymentDetails:{},paymentQR:{}};
     moStoreCloudReady=true; DB.set('mo_products',products);DB.set('mo_settings',settings);
     renderCategories();renderProducts();renderSettings();
@@ -1810,8 +1811,9 @@ function moCartItemUnitPrice(item){
     const product=moFindProduct(item?.id);
     return moPriceForProductSize(product,item?.size);
 }
-function moCartItemLineTotal(item){const qty=Math.max(1,Math.floor(Number(item?.qty)||1)),clothing=moCartItemUnitPrice(item),lipstick=item?.lipstickAdded?moLipstickPrice():0,discount=item?.lipstickAdded?moBundleDiscount():0;return Math.max(0,clothing+lipstick-discount)*qty;}
-function moCartItemOriginalTotal(item){const qty=Math.max(1,Math.floor(Number(item?.qty)||1));return (moCartItemUnitPrice(item)+(item?.lipstickAdded?moLipstickPrice():0))*qty;}
+function moCartItemLipstickShades(item){if(Array.isArray(item?.lipstickShades)&&item.lipstickShades.length)return item.lipstickShades;return item?.lipstickAdded?[{shadeName:String(item.lipstickShade||'Shade 1'),shadeIndex:Number(item.lipstickShadeIndex)||0}]:[];}
+function moCartItemLineTotal(item){const qty=Math.max(1,Math.floor(Number(item?.qty)||1)),clothing=moCartItemUnitPrice(item),shades=moCartItemLipstickShades(item),lipstick=shades.length*moLipstickPrice(),discount=shades.length?moBundleDiscount():0;return Math.max(0,clothing+lipstick-discount)*qty;}
+function moCartItemOriginalTotal(item){const qty=Math.max(1,Math.floor(Number(item?.qty)||1));return (moCartItemUnitPrice(item)+moCartItemLipstickShades(item).length*moLipstickPrice())*qty;}
 
 function saveAll(){
 
@@ -1936,7 +1938,7 @@ function openSizeGuide(selected){
 function moCustomerLipstickShades(){return Array.isArray(settings?.lipstickGuide?.shades)?settings.lipstickGuide.shades.slice(0,9):[];}
 function openLipstickGuide(){
  const shades=moCustomerLipstickShades();
- const cards=shades.map((s,i)=>`<article style="border:1px solid #e8e2d8;border-radius:12px;padding:10px;background:#fff"><div style="height:190px;background:#f6f3ed;border-radius:8px;display:grid;place-items:center;overflow:hidden">${s.image?`<img src="${escapeHTML(s.image)}" alt="${escapeHTML(s.name||('Shade '+(i+1)))}" style="width:100%;height:100%;object-fit:contain">`:'<span style="font-size:11px;color:#888">Photo coming soon</span>'}</div><b style="display:block;text-align:center;margin-top:9px;font-size:12px">${escapeHTML(s.name||('Shade '+(i+1)))}</b></article>`).join('');
+ const cards=shades.map((s,i)=>`<article style="border:1px solid #e8e2d8;border-radius:12px;padding:10px;background:#fff"><div style="height:190px;background:#f6f3ed;border-radius:8px;display:grid;place-items:center;overflow:hidden">${s.image?`<img src="${escapeHTML(s.image)}" alt="${escapeHTML(s.name||('Shade '+(i+1)))}" style="width:100%;height:100%;object-fit:contain" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\"font-size:11px;color:#888\">Image unavailable. Please contact the store.</span>'">`:'<span style="font-size:11px;color:#888">Photo coming soon</span>'}</div><b style="display:block;text-align:center;margin-top:9px;font-size:12px">${escapeHTML(s.name||('Shade '+(i+1)))}</b></article>`).join('');
  openModal(`<section class="modal-box size-guide-modal" role="dialog" aria-modal="true"><div class="modal-header"><div><span style="font-size:9px;letter-spacing:.16em;color:#829080">COLLECTION BY MO</span><h2>BLISSE AIRY GLOWY TINT</h2></div><button class="close-btn" onclick="closeModal()" aria-label="Close lipstick guide">×</button></div><p class="size-guide-intro">Explore the nine lipstick shades. Product photos are managed by Collection by MO.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px">${cards||'<p class="empty">Lipstick shade photos will appear here once uploaded.</p>'}</div><p style="font-weight:700;margin-top:18px">Price: ${money(Number(settings.lipstickGuide?.price)||42000)}</p></section>`);
 }
 function moBundlePromoActive(){const o=settings.bundleOffer||{};const now=Date.now(),start=Date.parse(o.startAt||'2027-01-01T00:00:00+06:30'),end=Date.parse(o.expiresAt||'2027-01-31T23:59:59+06:30');return o.active!==false&&Number.isFinite(start)&&Number.isFinite(end)&&now>=start&&now<=end;}
@@ -2097,7 +2099,7 @@ function viewProduct(id){
 
                     </div>
                     <div id="detailVariantStock" style="padding:12px 14px;margin:10px 0 16px;border-radius:10px;background:#f0f5ef;color:#244b38;font-size:13px;font-weight:700" aria-live="polite"></div>
-                    ${p.lipstickPair?.enabled?`<div class="form-group" style="padding:14px;border:1px solid #e8e2d8;border-radius:12px;background:#fbfaf7;margin:16px 0"><div style="font-weight:700;font-size:12px;letter-spacing:.08em">OPTIONAL MATCHING LIPSTICK</div><label style="display:flex;gap:8px;align-items:center;margin:12px 0"><input id="detailAddLipstick" type="checkbox" style="width:auto" onchange="moToggleDetailLipstick()"> Add BLISSE AIRY GLOWY TINT (+${money(42000)})</label><div id="detailLipstickChoices" style="display:none"><label for="detailLipstickShade">CHOOSE YOUR SHADE</label><select id="detailLipstickShade" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin-top:6px">${moCustomerLipstickShades().map((s,i)=>`<option value="${i}">${escapeHTML(s.name||('Shade '+(i+1)))}</option>`).join('')}</select><div id="detailLipstickPreview" style="margin-top:10px;display:flex;align-items:center;gap:10px"></div><button type="button" class="small-btn" onclick="openLipstickGuide()" style="margin-top:8px">VIEW ALL 9 SHADES</button></div><div id="detailBundlePrice" style="margin-top:12px;font-size:12px;line-height:1.8"></div></div>`:''}
+                    <section class="mo-lipstick-picker" style="padding:16px;border:1px solid #e5d9cd;border-radius:14px;background:#fffaf7;margin:16px 0"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><div style="font-size:12px;font-weight:800;letter-spacing:.09em;color:#28483d">💄 ADD A MATCHING LIPSTICK</div><div style="font-size:12px;color:#766b63;margin-top:4px">Choose one or more shades. Each selected shade adds one lipstick.</div></div><span style="font-size:11px;font-weight:700;color:#8b5b45">42,000 MMK each</span></div><div id="detailLipstickChoices" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px">${moCustomerLipstickShades().map((s,i)=>`<label class="mo-lip-shade" style="display:block;min-width:0;cursor:pointer;border:1px solid #e6ddd4;border-radius:11px;padding:7px;background:#fff"><input class="detailLipstickShadeCheck" type="checkbox" value="${i}" style="width:17px;height:17px;accent-color:#345b4a;vertical-align:middle;margin:0 5px 5px 0"><span style="font-size:11px;font-weight:700;vertical-align:middle">${escapeHTML(s.name||('Shade '+(i+1)))}</span><span style="display:grid;place-items:center;height:104px;margin-top:3px;border-radius:8px;background:#f5f1ec;overflow:hidden">${s.image?`<img src="${escapeHTML(s.image)}" alt="${escapeHTML(s.name||('Shade '+(i+1)))} lipstick" loading="lazy" style="width:100%;height:100%;object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<span style="display:${s.image?'none':'grid'};place-items:center;text-align:center;padding:5px;font-size:10px;color:#91877f">Photo not available</span></span></label>`).join('')}</div><div id="detailLipstickPreview" aria-live="polite" style="display:flex;flex-wrap:wrap;gap:9px;margin-top:12px"></div><div id="detailBundlePrice" style="margin-top:12px;padding-top:10px;border-top:1px solid #eadfd6;font-size:12px;line-height:1.8">Choose a shade to add lipstick.</div></section>
                     <div class="form-group">
                         <label>QUANTITY</label>
                         <input id="detailQty" type="number" min="1" step="1" value="1" inputmode="numeric" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:8px">
@@ -2111,7 +2113,7 @@ function viewProduct(id){
 
                     document.getElementById('detailColor').value,
                     Number(document.getElementById('detailQty').value)||1,
-                    document.getElementById('detailAddLipstick')?.checked?{shadeIndex:Number(document.getElementById('detailLipstickShade')?.value||0),shadeName:moCustomerLipstickShades()[Number(document.getElementById('detailLipstickShade')?.value||0)]?.name||'Shade 1'}:null)">
+                    (()=>{const shades=moCustomerLipstickShades();const selected=[...document.querySelectorAll('.detailLipstickShadeCheck:checked')].map(el=>{const i=Number(el.value);return {shadeIndex:i,shadeName:shades[i]?.name||('Shade '+(i+1))};});return selected.length?{shades:selected}:null;})())">
 
                     ADD TO BAG
 
@@ -2124,8 +2126,8 @@ function viewProduct(id){
         </div>
 
     `);
-    const lipstickShadeSelect=document.getElementById('detailLipstickShade');
-    if(lipstickShadeSelect){lipstickShadeSelect.addEventListener('change',moRenderDetailLipstickPreview);moRenderDetailLipstickPreview();}
+    document.querySelectorAll('.detailLipstickShadeCheck').forEach(el=>el.addEventListener('change',()=>{moRenderDetailLipstickPreview();moUpdateDetailBundlePrice();}));
+    moRenderDetailLipstickPreview();
     const sizeSelect=document.getElementById('detailSize');
     const colorSelect=document.getElementById('detailColor');
     const sizePrice=document.getElementById('detailSizePrice');
@@ -2150,9 +2152,10 @@ function viewProduct(id){
 
 }
 
-function moToggleDetailLipstick(){const cb=document.getElementById('detailAddLipstick'),box=document.getElementById('detailLipstickChoices');if(box)box.style.display=cb?.checked?'block':'none';moRenderDetailLipstickPreview();moUpdateDetailBundlePrice();}
-function moUpdateDetailBundlePrice(){const box=document.getElementById('detailBundlePrice'),cb=document.getElementById('detailAddLipstick'),size=document.getElementById('detailSize');if(!box||!cb)return;const clothing=moPriceForProductSize(window.__moDetailProduct,size?.value),lip=moLipstickPrice();if(!cb.checked){box.innerHTML=`Clothing price: <strong>${money(clothing)}</strong>`;return;}const total=Math.max(0,clothing+lip-moBundleDiscount());box.innerHTML=`<div style="color:#888">Clothing: <span style="text-decoration:line-through">${money(clothing)}</span></div><div style="color:#888">BLISSE AIRY GLOWY TINT: <span style="text-decoration:line-through">${money(lip)}</span></div><div style="font-weight:800;color:#2c7650;margin-top:5px">BUNDLE TOTAL: ${money(total)}</div>`;}
-function moRenderDetailLipstickPreview(){const select=document.getElementById('detailLipstickShade'),box=document.getElementById('detailLipstickPreview');if(!select||!box)return;const s=moCustomerLipstickShades()[Number(select.value)||0];box.innerHTML=s?.image?`<img src="${escapeHTML(s.image)}" alt="${escapeHTML(s.name||'Lipstick shade')}" style="width:64px;height:78px;object-fit:contain;background:#f6f3ed;border-radius:7px"><span style="font-size:12px;font-weight:600">${escapeHTML(s.name||'Selected shade')}</span>`:`<span style="font-size:11px;color:#888">Upload this shade photo in Admin to show the product image.</span>`;}
+function moSelectedDetailLipsticks(){const shades=moCustomerLipstickShades();return [...document.querySelectorAll('.detailLipstickShadeCheck:checked')].map(el=>{const i=Number(el.value);return {shadeIndex:i,shadeName:shades[i]?.name||('Shade '+(i+1)),image:shades[i]?.image||''};});}
+function moToggleDetailLipstick(){moRenderDetailLipstickPreview();moUpdateDetailBundlePrice();}
+function moUpdateDetailBundlePrice(){const box=document.getElementById('detailBundlePrice'),size=document.getElementById('detailSize');if(!box)return;const clothing=moPriceForProductSize(window.__moDetailProduct,size?.value),selected=moSelectedDetailLipsticks(),lipstickTotal=selected.length*moLipstickPrice(),discount=selected.length?moBundleDiscount():0,total=Math.max(0,clothing+lipstickTotal-discount);box.innerHTML=selected.length?`<div>Clothing: <strong>${money(clothing)}</strong></div><div>Lipstick (${selected.length} × ${money(moLipstickPrice())}): <strong>${money(lipstickTotal)}</strong></div>${discount?`<div>Bundle saving: <strong>−${money(discount)}</strong></div>`:''}<div style="font-weight:800;color:#2c7650;font-size:14px;margin-top:5px">TOTAL: ${money(total)}</div>`:`<div>Clothing: <strong>${money(clothing)}</strong></div><div style="color:#81766d;margin-top:3px">Select lipstick shades to add them to your outfit.</div>`;}
+function moRenderDetailLipstickPreview(){const box=document.getElementById('detailLipstickPreview');if(!box)return;const selected=moSelectedDetailLipsticks();box.innerHTML=selected.length?`<div style="width:100%;font-size:11px;font-weight:800;letter-spacing:.06em;color:#345b4a">YOUR SELECTED SHADES (${selected.length})</div>`+selected.map(s=>`<div style="display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #e5d9cd;border-radius:9px;background:#fff"><img src="${escapeHTML(s.image||'')}" alt="" onerror="this.style.display='none'" style="width:43px;height:54px;object-fit:contain;background:#f5f1ec;border-radius:6px"><span style="font-size:11px;font-weight:700">${escapeHTML(s.shadeName)}</span></div>`).join(''):`<span style="font-size:11px;color:#887e75">Your selected lipstick photos will appear here.</span>`;}
 
 function quickAdd(id){
 
@@ -2202,12 +2205,14 @@ function normalizeCartAgainstProducts(){
         if(!Number.isFinite(qty)||qty<=0) continue;
         const size=String(raw.size??'Free Size');
         const color=String(raw.color??'Default');
-        const key=[String(p.id),moCartText(size),moCartText(color),raw.lipstickAdded?'lip:'+moCartText(raw.lipstickShade):'no-lipstick'].join('|');
+        const shades=Array.isArray(raw.lipstickShades)&&raw.lipstickShades.length?raw.lipstickShades:(raw.lipstickAdded?[{shadeName:String(raw.lipstickShade||'Shade 1'),shadeIndex:Number(raw.lipstickShadeIndex)||0}]:[]);
+        const shadeKey=shades.map(x=>moCartText(x?.shadeName||'')).join(',');
+        const key=[String(p.id),moCartText(size),moCartText(color),shadeKey?'lip:'+shadeKey:'no-lipstick'].join('|');
         if(index.has(key)){
             cleaned[index.get(key)].qty+=qty;
         }else{
             index.set(key,cleaned.length);
-            cleaned.push({id:String(p.id),size,color,qty,lipstickAdded:!!raw.lipstickAdded,lipstickShade:String(raw.lipstickShade||''),lipstickShadeIndex:Number(raw.lipstickShadeIndex)||0});
+            cleaned.push({id:String(p.id),size,color,qty,lipstickAdded:shades.length>0,lipstickShades:shades.map(x=>({shadeName:String(x?.shadeName||''),shadeIndex:Number(x?.shadeIndex)||0})),lipstickShade:shades.map(x=>String(x?.shadeName||'')).join(', '),lipstickShadeIndex:Number(shades[0]?.shadeIndex)||0});
         }
     }
     cart=cleaned;
@@ -2217,26 +2222,16 @@ function normalizeCartAgainstProducts(){
 }
 
 function addToCart(id,size,color,requestedQty=1,lipstickPair=null){
-    const p=moFindProduct(id);
-    if(!p)return;
-    const selectedPrice=moPriceForProductSize(p,size);
-    if(!(selectedPrice>0)){toast('This size does not have a price yet. Please contact the store.');return;}
-    const stock=moVariantStock(p,size,color);
-    if(stock<=0){toast('This size and color are out of stock.');return;}
-    const qty=Math.max(1,Math.floor(Number(requestedQty)||1));
-    normalizeCartAgainstProducts();
-    const wantsLipstick=!!lipstickPair,shadeName=String(lipstickPair?.shadeName||''),existing=cart.find(x=>moSameCartProduct(x.id,id)&&moCartText(x.size)===moCartText(size)&&moCartText(x.color)===moCartText(color)&&!!x.lipstickAdded===wantsLipstick&&(!wantsLipstick||moCartText(x.lipstickShade)===moCartText(shadeName)));
-    if(existing){
-        if(Number(existing.qty)+qty>stock){toast(`Only ${Math.max(0,stock-Number(existing.qty))} more available for this size and color.`);return;}
-        existing.qty=Number(existing.qty)+qty;
-    }else{
-        if(qty>stock){toast(`Only ${stock} available for this size and color.`);return;}
-        cart.push({id:String(p.id),size:String(size??'Free Size'),color:String(color??'Default'),qty,lipstickAdded:wantsLipstick,lipstickShade:wantsLipstick?shadeName:'',lipstickShadeIndex:wantsLipstick?Number(lipstickPair?.shadeIndex)||0:0});
-    }
-    saveAll();
-    renderCartCount();
-    closeModal();
-    toast('Added to your shopping bag ♡');
+    const p=moFindProduct(id);if(!p)return;
+    const selectedPrice=moPriceForProductSize(p,size);if(!(selectedPrice>0)){toast('This size does not have a price yet. Please contact the store.');return;}
+    const stock=moVariantStock(p,size,color);if(stock<=0){toast('This size and color are out of stock.');return;}
+    const qty=Math.max(1,Math.floor(Number(requestedQty)||1));normalizeCartAgainstProducts();
+    const selectedShades=Array.isArray(lipstickPair?.shades)?lipstickPair.shades.map(x=>({shadeIndex:Number(x.shadeIndex)||0,shadeName:String(x.shadeName||'')})).filter(x=>x.shadeName):lipstickPair?.shadeName?[{shadeIndex:Number(lipstickPair.shadeIndex)||0,shadeName:String(lipstickPair.shadeName)}]:[];
+    const shadeKey=selectedShades.map(x=>x.shadeName).join('|');
+    const existing=cart.find(x=>moSameCartProduct(x.id,id)&&moCartText(x.size)===moCartText(size)&&moCartText(x.color)===moCartText(color)&&moCartItemLipstickShades(x).map(y=>y.shadeName).join('|')===shadeKey);
+    if(existing){if(Number(existing.qty)+qty>stock){toast(`Only ${Math.max(0,stock-Number(existing.qty))} more available for this size and color.`);return;}existing.qty=Number(existing.qty)+qty;}
+    else{if(qty>stock){toast(`Only ${stock} available for this size and color.`);return;}cart.push({id:String(p.id),size:String(size??'Free Size'),color:String(color??'Default'),qty,lipstickAdded:selectedShades.length>0,lipstickShades:selectedShades,lipstickShade:selectedShades.map(x=>x.shadeName).join(', '),lipstickShadeIndex:selectedShades[0]?.shadeIndex||0});}
+    saveAll();renderCartCount();closeModal();toast('Added to your shopping bag ♡');
 }
 
 function renderCartCount(){
@@ -2269,7 +2264,7 @@ function renderCart(){
             const id=JSON.stringify(String(item.id));
             const size=JSON.stringify(String(item.size??''));
             const color=JSON.stringify(String(item.color??''));
-            return `<div class="cart-item"><img src="${escapeHTML(p.image||imagePlaceholder())}" alt="${escapeHTML(p.name)}"><div class="cart-item-info"><h4>${escapeHTML(p.name)}</h4><p>Size: ${escapeHTML(item.size)}</p><p>Color: ${escapeHTML(item.color)}</p><p style="font-size:12px;color:var(--muted)">${item.lipstickAdded?`Clothing: <span style="text-decoration:line-through">${money(moCartItemUnitPrice(item))}</span><br>BLISSE AIRY GLOWY TINT · ${escapeHTML(item.lipstickShade)}: <span style="text-decoration:line-through">${money(moLipstickPrice())}</span><br><strong style="color:#2c7650">Bundle total: ${money(moCartItemLineTotal(item))}</strong>`:`Clothing price: <strong>${money(moCartItemUnitPrice(item))}</strong>`}</p><div class="quantity"><button type="button" aria-label="Decrease quantity" onclick='changeQty(${id},${size},${color},-1,${JSON.stringify(String(item.lipstickShade||''))},${!!item.lipstickAdded})'>−</button><strong>${Number(item.qty)||1}</strong><button type="button" aria-label="Increase quantity" onclick='changeQty(${id},${size},${color},1,${JSON.stringify(String(item.lipstickShade||''))},${!!item.lipstickAdded})'>+</button><button type="button" onclick='removeCartItem(${id},${size},${color},${JSON.stringify(String(item.lipstickShade||''))},${!!item.lipstickAdded})' style="margin-left:auto;color:red">REMOVE</button></div></div></div>`;
+            return `<div class="cart-item"><img src="${escapeHTML(p.image||imagePlaceholder())}" alt="${escapeHTML(p.name)}"><div class="cart-item-info"><h4>${escapeHTML(p.name)}</h4><p>Size: ${escapeHTML(item.size)}</p><p>Color: ${escapeHTML(item.color)}</p><p style="font-size:12px;color:var(--muted)">${item.lipstickAdded?`Clothing: ${money(moCartItemUnitPrice(item))}<br>BLISSE AIRY GLOWY TINT (${moCartItemLipstickShades(item).length}): ${money(moCartItemLipstickShades(item).length*moLipstickPrice())}<br>Selected: ${escapeHTML(moCartItemLipstickShades(item).map(x=>x.shadeName).join(', '))}<br><strong style="color:#2c7650">Bundle total: ${money(moCartItemLineTotal(item))}</strong>`:`Clothing price: <strong>${money(moCartItemUnitPrice(item))}</strong>`}</p><div class="quantity"><button type="button" aria-label="Decrease quantity" onclick='changeQty(${id},${size},${color},-1,${JSON.stringify(String(item.lipstickShade||''))},${!!item.lipstickAdded})'>−</button><strong>${Number(item.qty)||1}</strong><button type="button" aria-label="Increase quantity" onclick='changeQty(${id},${size},${color},1,${JSON.stringify(String(item.lipstickShade||''))},${!!item.lipstickAdded})'>+</button><button type="button" onclick='removeCartItem(${id},${size},${color},${JSON.stringify(String(item.lipstickShade||''))},${!!item.lipstickAdded})' style="margin-left:auto;color:red">REMOVE</button></div></div></div>`;
         }).join('');
         html+=`<div class="cart-total"><span>Subtotal</span><strong>${money(cartTotal())}</strong></div><button class="btn checkout-btn" type="button" id="proceedCheckoutBtn" onclick="checkout()">PROCEED TO CHECKOUT</button><p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">Your KBZPay payment QR will appear at checkout.</p>`;
     }
@@ -2559,7 +2554,8 @@ async function placeOrder(){
                 lipstickAdded:!!item.lipstickAdded,
                 lipstickName:item.lipstickAdded?'BLISSE AIRY GLOWY TINT':'',
                 lipstickShade:item.lipstickAdded?String(item.lipstickShade||''):'',
-                lipstickPrice:item.lipstickAdded?moLipstickPrice():0,
+                lipstickShades:item.lipstickAdded?moCartItemLipstickShades(item):[],
+                lipstickPrice:item.lipstickAdded?moCartItemLipstickShades(item).length*moLipstickPrice():0,
                 bundleDiscount:item.lipstickAdded?moBundleDiscount():0,
                 originalLineTotal:moCartItemOriginalTotal(item),
                 lineTotal:moCartItemLineTotal(item),
