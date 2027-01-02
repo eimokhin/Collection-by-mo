@@ -3951,5 +3951,79 @@ if(isAdminMode&&sessionStorage.getItem("mo_admin_logged")==="true"){
 
 </script>
 
+
+<!-- Collection By MO: cross-device image diagnostics and accessible fallback -->
+<style id="mo-image-fallback-styles">
+.mo-image-load-fallback{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:92px;padding:14px;text-align:center;border:1px dashed #cfc5b9;border-radius:9px;background:#faf8f4;color:#554b43;font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mo-image-load-fallback strong{font-size:12px;color:#554b43}
+.mo-image-load-fallback small{font-size:11px;color:#786e65}
+</style>
+<script id="mo-cross-device-image-guard">
+(function(){
+  "use strict";
+  function addImageFallback(img){
+    if(!img || img.nodeType!==1 || img.tagName!=="IMG" || img.getAttribute("data-mo-image-failed")==="1") return;
+    img.setAttribute("data-mo-image-failed","1");
+    img.onerror=null;
+    var source=img.currentSrc || img.src || "";
+    var host="";
+    try { host=source ? (new URL(source, window.location.href)).hostname : ""; } catch(ignore) {}
+    var box=document.createElement("div");
+    box.className="mo-image-load-fallback";
+    box.setAttribute("role","img");
+    box.setAttribute("aria-label","Image could not be displayed");
+    var title=document.createElement("strong");
+    title.textContent="We couldn't load this photo";
+    var detail=document.createElement("small");
+    detail.textContent=source
+      ? "Possible cause: the image link is unavailable, access is blocked, or the connection interrupted the request. Please refresh or try another network."
+      : "No image address was provided for this photo. Please contact the store.";
+    box.appendChild(title);
+    box.appendChild(detail);
+    if(host){
+      var hostLine=document.createElement("small");
+      hostLine.textContent="Image host: "+host;
+      box.appendChild(hostLine);
+    }
+    if(img.parentNode){
+      img.parentNode.insertBefore(box,img);
+      img.style.display="none";
+      img.setAttribute("aria-hidden","true");
+    }
+  }
+  function scanImages(root){
+    if(!root) return;
+    if(root.tagName==="IMG"){
+      if(root.complete && root.naturalWidth===0 && (root.currentSrc || root.src)) addImageFallback(root);
+      return;
+    }
+    var images=root.querySelectorAll ? root.querySelectorAll("img") : [];
+    for(var i=0;i<images.length;i++){
+      var img=images[i];
+      if(img.complete && img.naturalWidth===0 && (img.currentSrc || img.src)) addImageFallback(img);
+    }
+  }
+  document.addEventListener("error",function(event){
+    var target=event.target;
+    if(target && target.tagName==="IMG") addImageFallback(target);
+  },true);
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",function(){scanImages(document);});
+  } else {
+    scanImages(document);
+  }
+  if(window.MutationObserver && document.documentElement){
+    var observer=new MutationObserver(function(records){
+      for(var i=0;i<records.length;i++){
+        var nodes=records[i].addedNodes;
+        for(var j=0;j<nodes.length;j++){
+          if(nodes[j] && nodes[j].nodeType===1) scanImages(nodes[j]);
+        }
+      }
+    });
+    observer.observe(document.documentElement,{childList:true,subtree:true});
+  }
+})();
+</script>
 </body>
 </html>
