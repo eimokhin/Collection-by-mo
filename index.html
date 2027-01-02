@@ -1941,7 +1941,7 @@ function openLipstickGuide(){
 }
 function moBundlePromoActive(){const o=settings.bundleOffer||{};const now=Date.now(),start=Date.parse(o.startAt||'2027-01-01T00:00:00+06:30'),end=Date.parse(o.expiresAt||'2027-01-31T23:59:59+06:30');return o.active!==false&&Number.isFinite(start)&&Number.isFinite(end)&&now>=start&&now<=end;}
 function moLipstickPrice(){return 42000;}
-function moBundleDiscount(){return moBundlePromoActive()?Math.max(0,Math.floor(Number(settings.bundleOffer?.discount)||3000)):0;}
+function moBundleDiscount(){return 0;}
 
 function toggleWishlist(id){
     const key=String(id);
